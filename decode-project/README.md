@@ -46,7 +46,7 @@ O **DECODE** aborda este problema oferecendo um ambiente seguro e interativo ond
 ## Arquitetura e Estrutura de Pastas
 
 ```text
-decode-master/
+decode/
 ├── vercel.json                        # Configuração de deploy para a Vercel
 └── decode-project/                    # Diretório principal da aplicação frontend
     ├── index.html                     # Ponto de entrada HTML
