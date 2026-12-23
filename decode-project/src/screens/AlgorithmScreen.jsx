@@ -49,7 +49,7 @@ export function AlgorithmScreen({ onBack }) {
                     {answered === ALGO_TOXIC_START ? "Você identificou o ponto de virada!" : `A virada real foi no item ${ALGO_TOXIC_START + 1}.`}
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed" style={{ color: C.sub }}>
+                <p className="text-sm leading-relaxed" style={{ color: C.sub }}>
                   Algoritmos podem reforçar conteúdos semelhantes aos que prendem nossa atenção. Pensamento crítico ajuda a reconhecer quando um conteúdo começa a normalizar misoginia ou violência — isso não significa que todo algoritmo automaticamente radicaliza alguém.
                 </p>
                 <GhostButton onClick={() => setAnswered(null)} className="mt-4">TENTAR DE NOVO</GhostButton>

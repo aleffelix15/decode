@@ -37,7 +37,7 @@ export function ConceptCard({
             <Icon
               size={16}
               className="sm:w-[18px] sm:h-[18px]"
-              style={{ color: locked ? C.sub : C.lilac }}
+              style={{ color: locked ? C.sub : C.lilacBright }}
             />
           </div>
         )}
@@ -49,7 +49,7 @@ export function ConceptCard({
         </p>
       </div>
       <p
-        className="text-xs leading-relaxed break-words"
+        className="text-sm leading-relaxed break-words"
         style={{ color: C.sub }}
         aria-hidden={locked || undefined}
       >

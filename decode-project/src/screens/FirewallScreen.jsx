@@ -14,10 +14,10 @@ export function FirewallScreen({ onBack }) {
         {FIREWALL_ITEMS.map((it, i) => (
           <Panel key={i} className="p-3.5 sm:p-4">
             <div className="flex items-center gap-2 mb-2">
-              <Lock size={14} style={{ color: C.lilac }} className="shrink-0" aria-hidden="true" />
+              <Lock size={14} style={{ color: C.lilacBright }} className="shrink-0" aria-hidden="true" />
               <p className="font-bold text-sm break-words" style={{ color: C.text }}>{it.title}</p>
             </div>
-            <p className="text-xs leading-relaxed" style={{ color: C.sub }}>{it.text}</p>
+            <p className="text-sm leading-relaxed" style={{ color: C.sub }}>{it.text}</p>
           </Panel>
         ))}
       </div>

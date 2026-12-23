@@ -2,10 +2,10 @@ import { C, rgba } from "../theme";
 
 /* "DECODE // MÓDULO 02" style header used above every screen. Always
    mono + tracked so it reads as system chrome rather than copy. */
-export function SectionEyebrow({ children, color = C.lilac, accent = false }) {
+export function SectionEyebrow({ children, color = C.lilacBright, accent = false }) {
   return (
     <div
-      className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold tracking-[0.2em]"
+      className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em]"
       style={{ color }}
       aria-label={typeof children === "string" ? children : undefined}
     >

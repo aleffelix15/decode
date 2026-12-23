@@ -19,25 +19,22 @@ export const INSIGHTS = [
   { id: "ciclo", title: "Ciclo da Violência", icon: Radio,
     text: "Tensão, explosão e reconciliação (a chamada \"lua de mel\") tendem a se repetir e se intensificar com o tempo. Reconhecer o ciclo é o primeiro passo para rompê-lo." },
 ];
-export const INSIGHT_BY_ID = Object.fromEntries(INSIGHTS.map((i) => [i.id, i]));
 
-/* INSIGHTS B — case Marcos (stalking, chantagem, controle financeiro) */
+/* INSIGHTS B — case Marcos (stalking, chantagem, violência patrimonial) */
 export const INSIGHTS_B = [
   { id: "stalking", title: "Stalking Digital", icon: Crosshair,
-    text: "Mensagens insistentes após o término, monitorar localização, criar perfis falsos para vigiar: stalking digital é crime (Lei 14.132/2021) e costuma ser o passo anterior à violência física." },
+    text: "Mensagens insistentes após o término, monitorar localização, criar perfis falsos para vigiar: perseguir alguém é crime (Lei 14.132/2021) e pode anteceder a violência física." },
   { id: "chantagem", title: "Chantagem Emocional", icon: Phone,
-    text: "\"Se você me deixar, eu me mato\" transfere o peso da decisão para a vítima. Não é prova de amor: é uma forma de coerção que retira a autonomia da outra pessoa." },
-  { id: "dependencia", title: "Dependência Financeira", icon: Wallet,
-    text: "Controlar o dinheiro do casal como \"para seu bem\", proibir a pessoa de trabalhar ou de ter conta em banco próprio é violência patrimonial e aprisiona sem deixar marcas." },
+    text: "Usar medo, culpa ou um segredo para forçar alguém a ficar ou a responder: \"se você me deixar, eu me mato\", \"sorte que o vídeo está comigo\". Não é prova de amor: é coerção, e retira a autonomia da outra pessoa." },
+  { id: "dependencia", title: "Violência Patrimonial", icon: Wallet,
+    text: "Reter ou destruir arquivos de trabalho, documentos, dinheiro ou bens de alguém é violência patrimonial, prevista na Lei Maria da Penha. Controlar o dinheiro do casal e impedir a pessoa de trabalhar também aprisionam sem deixar marcas." },
   { id: "stalkerware", title: "Stalkerware / Acesso Remoto", icon: Smartphone,
     text: "Apps espiões, acesso à conta de nuvem, compartilhamento de localização forçado: tecnologia de monitoramento não é cuidado — é invasão de privacidade e pode configurar crime." },
   { id: "ameaca-indireta", title: "Ameaça Indireta", icon: KeyRound,
     text: "\"Conheço seu caminho de volta para casa\", \"Sei onde seus pais moram\" — não precisam ser ditas em voz alta para configurar ameaça. Coerção também acontece pelo que se sugere." },
 ];
-export const INSIGHT_B_BY_ID = Object.fromEntries(INSIGHTS_B.map((i) => [i.id, i]));
-// Extra concept used only in the story's final report (no collectible
-// card of its own — it reinforces the same "psicologica" insight).
-export const PATRIMONIAL_LABEL = "Violência Patrimonial";
+/* Os dois casos juntos: usado para desbloquear cartões e explicar trechos. */
+export const INSIGHT_BY_ID = Object.fromEntries([...INSIGHTS, ...INSIGHTS_B].map((i) => [i.id, i]));
 
 export const CHAPTERS = [
   {
@@ -152,8 +149,7 @@ export const CHAPTER4 = {
     "Falou q perdeu a cabeça pq me ama demais e tem pânico de me perder.",
     "Ele disse que não apertou tão forte assim... Acho que minha pele que é sensível.",
   ],
-  patternIds: ["psicologica", "ciclo"],
-  extraLabel: "Escalada Física",
+  patternIds: ["psicologica", "fisica", "ciclo"],
 };
 
 export const CHAPTER5 = {
@@ -169,14 +165,22 @@ export const CHAPTER5 = {
     "Não sei o q fazer",
   ],
   question: "QUAL É A MELHOR ESTRATÉGIA AGORA?",
+  /* rushed: atitude precipitada, que aumenta o risco para a vítima. */
   checklist: [
-    { text: "Acolher e perguntar onde ela está", good: true },
-    { text: "Dizer 'eu te avisei' pra ela acordar", good: false },
-    { text: "Orientar sobre o Ligue 180 discretamente", good: true },
-    { text: "Ir até lá brigar com o Lucas", good: false },
-    { text: "Pressionar para terminar imediatamente", good: false },
-    { text: "Oferecer sua casa como refúgio", good: true },
-    { text: "Dizer que no fundo ele é bom", good: false },
+    { id: "acolher", text: "Acolher e perguntar onde ela está", good: true,
+      why: "Saber se ela está segura agora vem primeiro. Ouvir sem julgar mantém a conversa aberta." },
+    { id: "culpar", text: "Dizer 'eu te avisei' pra ela acordar", good: false,
+      why: "Culpa afasta. Quem se sente julgada costuma parar de contar o que acontece." },
+    { text: "Orientar sobre o Ligue 180 discretamente", good: true,
+      why: "O 180 é gratuito e funciona 24 horas. Combinem um jeito seguro de falar, porque ele pode ver o celular dela. Se houver perigo na hora, ligue 190." },
+    { text: "Ir até lá brigar com o Lucas", good: false, rushed: true,
+      why: "Confrontar o agressor pode aumentar o risco para ela, que continua perto dele, e para você." },
+    { text: "Pressionar para terminar imediatamente", good: false, rushed: true,
+      why: "A separação pode ser um momento de maior risco. A decisão e o ritmo são dela; você ajuda a planejar uma saída segura." },
+    { text: "Oferecer sua casa como refúgio", good: true,
+      why: "Ter para onde ir torna a saída possível. Combinem antes como ela chega e o que precisa levar." },
+    { text: "Dizer que no fundo ele é bom", good: false,
+      why: "Isso diminui a ameaça e faz ela duvidar do próprio medo, que é um sinal importante." },
   ],
 };
 
@@ -296,7 +300,6 @@ export const CHAPTERS_B = [
       "Eu tô destruída.",
     ],
     patternIds: ["chantagem", "ameaca-indireta"],
-    extraLabel: "SEXTORSÃO VELADA / VIOLÊNCIA DIGITAL EXTREMA",
   },
   {
     key: "b5",
@@ -312,52 +315,40 @@ export const CHAPTERS_B = [
     ],
     question: "COMO VOCÊ APOIA?",
     checklist: [
-      { text: "Orientar a NÃO apagar a mensagem e salvar tudo (Lei 14.132/21)", good: true },
-      { text: "Orientar ir na Delegacia da Mulher (DEAM) denunciar a Sextorsão", good: true },
-      { text: "Dizer pra ela pedir desculpas pra ele acalmar", good: false },
-      { text: "Avisar que a divulgação não consentida é crime federal", good: true },
-      { text: "Dizer pra ela esquecer isso e que ele tá blefando", good: false },
-      { text: "Ligar 180 para receber orientação jurídica gratuita", good: true },
-      { text: "Mandar áudio ameaçando o Marcos", good: false },
+      { text: "Orientar a NÃO apagar as mensagens e guardar cópia de tudo", good: true,
+        why: "Mensagens, áudios e prints com data e nome do contato podem servir de prova. O melhor é guardar uma cópia onde ele não tenha acesso." },
+      { text: "Orientar a ir à Delegacia da Mulher (DEAM) denunciar a chantagem", good: true,
+        why: "A delegacia registra a ocorrência e pode encaminhar o pedido de medida protetiva. Se não houver DEAM por perto, qualquer delegacia atende." },
+      { text: "Dizer pra ela pedir desculpas pra ele acalmar", good: false,
+        why: "Ceder mostra a ele que a ameaça funciona, e não garante que ele pare." },
+      { text: "Avisar que divulgar vídeo íntimo sem consentimento é crime", good: true,
+        why: "Está no art. 218-C do Código Penal. A pena aumenta quando quem divulga tem ou teve relação íntima com a vítima." },
+      { text: "Dizer pra ela esquecer isso e que ele tá blefando", good: false,
+        why: "Deixa Camila sozinha com o medo. Ameaça precisa ser levada a sério, mesmo quando vem disfarçada." },
+      { text: "Ligar 180 para saber os direitos dela e onde buscar ajuda", good: true,
+        why: "O 180 informa direitos, indica os serviços mais próximos e registra a denúncia. É gratuito e funciona 24 horas." },
+      { text: "Mandar áudio ameaçando o Marcos", good: false, rushed: true,
+        why: "Pode piorar a situação, atrapalhar a denúncia e colocar vocês duas em risco." },
     ],
   },
 ];
 
 export const REPORT_CONCEPTS = [
   { id: "controle", label: "Controle" },
-  { id: "privacidade", label: "Invasão de Privacidade" },
   { id: "isolamento", label: "Isolamento" },
   { id: "manipulacao", label: "Manipulação" },
   { id: "psicologica", label: "Violência Psicológica" },
-  { id: "patrimonial", label: PATRIMONIAL_LABEL },
+  { id: "fisica", label: "Violência Física" },
   { id: "ciclo", label: "Ciclo da Violência" },
 ];
 
 export const REPORT_CONCEPTS_B = [
   { id: "stalking", label: "Stalking Digital" },
-  { id: "dependencia", label: "Controle Financeiro" },
+  { id: "dependencia", label: "Violência Patrimonial" },
   { id: "stalkerware", label: "Stalkerware / Monitoramento" },
   { id: "chantagem", label: "Chantagem Emocional" },
   { id: "ameaca-indireta", label: "Ameaça Indireta" },
 ];
-
-export const PROFILES = {
-  apoio: {
-    title: "REDE DE APOIO",
-    text: "Você percebeu os sinais e priorizou escuta, respeito e proteção.",
-    color: "green",
-  },
-  alerta: {
-    title: "EM ALERTA",
-    text: 'Você percebeu alguns sinais, mas algumas situações ainda pareceram normais. Isso também faz parte do aprendizado.',
-    color: "amber",
-  },
-  invisiveis: {
-    title: "PADRÕES INVISÍVEIS",
-    text: "Alguns comportamentos passaram despercebidos. Isso mostra por que precisamos falar sobre prevenção.",
-    color: "red",
-  },
-};
 
 export const HIDDEN_FILES = [
   { text: "ELE QUEBROU SEU CELULAR DURANTE UMA BRIGA.", reveal: "VIOLÊNCIA PATRIMONIAL" },
@@ -379,15 +370,6 @@ export const ALGO_FEED = [
 ];
 export const ALGO_TOXIC_START = ALGO_FEED.findIndex((i) => i.toxic);
 
-export const DATA_STATS = [
-  { n: "1.492", label: "mulheres vítimas de feminicídio no Brasil em 2024 — recorde da série histórica iniciada em 2015", src: "Fórum Brasileiro de Segurança Pública, Anuário Brasileiro de Segurança Pública 2025 (dados de 2024)" },
-  { n: "8 em cada 10", label: "vítimas de feminicídio foram mortas por companheiro ou ex-companheiro", src: "FBSP, Anuário Brasileiro de Segurança Pública 2025" },
-  { n: "64%", label: "dos feminicídios em 2024 ocorreram dentro da própria residência da vítima", src: "FBSP, Anuário Brasileiro de Segurança Pública 2025" },
-  { n: "555.001", label: "medidas protetivas de urgência foram concedidas no país em 2024 (+7% em relação a 2023)", src: "FBSP, Anuário Brasileiro de Segurança Pública 2025" },
-  { n: "101.656", label: "dessas medidas protetivas foram descumpridas pelos agressores em 2024", src: "FBSP, Anuário Brasileiro de Segurança Pública 2025" },
-  { n: "2 por minuto", label: "foi a média de acionamentos ao 190 relacionados a mulheres em 2024 (mais de 1 milhão no ano)", src: "FBSP, Anuário Brasileiro de Segurança Pública 2025" },
-];
-
 /* "ARQUIVOS RECUPERADOS" — fragmentos de conversa com red flags       */
 /* clicáveis. Cada mensagem com `flag` referencia um id de INSIGHTS.  */
 export const FRAGMENTS = [
@@ -408,11 +390,12 @@ export const FRAGMENTS = [
 
 export const FIREWALL_ITEMS = [
   { title: "Lei Maria da Penha", text: "Lei nº 11.340/2006 cria mecanismos para coibir a violência doméstica e familiar contra a mulher e prevê medidas de proteção. Consulte sempre o texto oficial ou a Defensoria Pública para orientação jurídica completa." },
-  { title: "Formas de violência", text: "A lei reconhece violência física, psicológica, sexual, patrimonial e moral — nem toda violência deixa marcas visíveis." },
+  { title: "Formas de violência", text: "A Lei Maria da Penha reconhece violência física, psicológica, sexual, patrimonial e moral. Desde abril de 2026, também a vicária: a violência contra filhos, parentes ou pessoas próximas para atingir a mulher (Lei nº 15.384/2026). Nem toda violência deixa marcas visíveis." },
   { title: "Ciclo da violência", text: 'Um padrão frequentemente descrito em três fases: aumento da tensão, episódio de explosão/agressão e uma fase de reconciliação ("lua de mel"), que tende a se repetir e se intensificar.' },
   { title: "Medidas protetivas de urgência", text: "São decisões judiciais que podem, por exemplo, afastar o agressor do lar ou proibir aproximação e contato com a vítima. O pedido pode ser feito na Delegacia da Mulher (DEAM) ou no Judiciário." },
   { title: "Agosto Lilás", text: "Campanha nacional de conscientização sobre o enfrentamento à violência contra a mulher, realizada anualmente em agosto em referência à Lei Maria da Penha." },
-  { title: "Lei de Stalking (14.132/2021)", text: "Perseguir, intimidar ou ameaçar alguém de forma reiterada, inclusive por meio digital, é crime com pena de 6 meses a 2 anos de reclusão. Procure a DEAM com provas (prints, datas, áudios)." },
+  { title: "Lei de Stalking (14.132/2021)", text: "Perseguir alguém repetidamente, por qualquer meio, é crime, com pena de 6 meses a 2 anos de reclusão e multa. A pena aumenta pela metade quando o crime é contra a mulher por ela ser mulher. O processo depende de a vítima autorizar (representação), então procure a delegacia e leve o que tiver: prints, datas, áudios." },
+  { title: "Imagem íntima sem consentimento", text: "Divulgar foto ou vídeo de nudez ou sexo sem autorização é crime, com pena de 1 a 5 anos de reclusão (art. 218-C do Código Penal). A pena aumenta quando quem divulga tem ou teve relação íntima com a vítima, ou age por vingança." },
 ];
 
 /* FRAGMENTS B — conversas pós-término, perfil de agressor            */
@@ -441,10 +424,10 @@ export const FRAGMENTS_B = [
   },
 ];
 
-/* TRIAGEM RÁPIDA — 10 relatos curtos, 3 botões (OK / Alerta / Contexto) */
+/* TRIAGEM RÁPIDA — cada partida sorteia 10 destes relatos (triagemDeck.js) */
 export const TRIAGEM_CARDS = [
   { id: "t1", text: "Ele pede pra você mandar sua localização quando vocês estão longe.",
-    type: "red", reason: "Vigilância reiterada é controle, não cuidado. Em recorrência, pode configurar stalking." },
+    type: "context", reason: "Avisar onde está pode ser um combinado dos dois. Vira controle quando é cobrança, só vale para um lado ou dá briga se você não mandar." },
   { id: "t2", text: "Vocês decidem juntos onde jantar no fim de semana.",
     type: "ok", reason: "Decisão compartilhada é parte de uma relação saudável." },
   { id: "t3", text: "Ele não gosta quando você sai com suas amigas, mas diz que é 'só ciúme'.",
@@ -485,77 +468,64 @@ export const TIMELINE_EVENTS = [
 ];
 export const TIMELINE_INSIGHT = "O pós-término revela o padrão. As primeiras atitudes parecem 'carinho', mas a escalada mostra que cada passo é uma invasão maior. Reconhecer a curva é o primeiro passo para se proteger.";
 
-/* DATA LAB — extensão de DATA_STATS com séries e comparativos       */
+/* DATA LAB — todos os números vêm de um só documento, com a página.
+   Ao trocar de edição, troque a série inteira: o FBSP revisa anos anteriores. */
+export const DATA_SOURCE_URL = "https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026.pdf";
+const ANUARIO = "Fórum Brasileiro de Segurança Pública, Anuário Brasileiro de Segurança Pública 2026";
 export const DATA_LAB = [
   {
-    id: "fem-series",
-    kind: "series",
-    title: "Feminicídio no Brasil — série histórica",
-    label: "Vítimas por ano",
-    unit: "vítimas",
-    points: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
-    values: [1066, 1138, 1187, 1229, 1332, 1339, 1388, 1456, 1492, 1492],
-    src: "Fórum Brasileiro de Segurança Pública — Anuário Brasileiro de Segurança Pública 2025",
-  },
-  {
-    id: "mpm-series",
-    kind: "series",
-    title: "Medidas protetivas concedidas",
-    label: "Por ano",
-    unit: "medidas",
-    points: [2018, 2019, 2020, 2021, 2022, 2023, 2024],
-    values: [180468, 246491, 322148, 386440, 481402, 518549, 555001],
-    src: "Fórum Brasileiro de Segurança Pública — Anuário Brasileiro de Segurança Pública 2025",
-  },
-  {
-    id: "compare",
-    kind: "compare",
-    title: "Vítimas por vínculo com o agressor (2024)",
-    label: "Feminicídios no Brasil",
-    unit: "%",
-    data: [
-      { label: "Companheiro/ex", value: 80 },
-      { label: "Outro familiar", value: 12 },
-      { label: "Desconhecido", value: 8 },
-    ],
-    src: "Fórum Brasileiro de Segurança Pública — Anuário Brasileiro de Segurança Pública 2025",
+    id: "vitimas",
+    kind: "kpi",
+    value: "1.571",
+    label: "mulheres vítimas de feminicídio em 2025, 4% a mais que em 2024",
+    src: `${ANUARIO}, p. 15`,
   },
   {
     id: "where",
     kind: "kpi",
-    title: "Onde acontece",
-    value: "64%",
-    label: "dos feminicídios em 2024 ocorreram dentro da residência da vítima",
-    src: "Fórum Brasileiro de Segurança Pública — Anuário Brasileiro de Segurança Pública 2025",
+    value: "62,5%",
+    label: "dos feminicídios de 2025 aconteceram na casa da vítima ou do autor",
+    src: `${ANUARIO}, p. 168`,
   },
   {
-    id: "190",
+    id: "tentativas",
     kind: "kpi",
-    title: "190 — ligações por minuto",
-    value: "2/min",
-    label: "foi a média de acionamentos relacionados a mulheres em 2024 (mais de 1 milhão no ano)",
-    src: "Fórum Brasileiro de Segurança Pública — Anuário Brasileiro de Segurança Pública 2025",
+    value: "4.189",
+    label: "tentativas de feminicídio registradas em 2025, 5,9% a mais que em 2024",
+    src: `${ANUARIO}, p. 15`,
+  },
+  {
+    id: "descumprimento",
+    kind: "kpi",
+    value: "132.025",
+    label: "descumprimentos de medida protetiva registrados em 2025, 16,7% a mais que em 2024",
+    src: `${ANUARIO}, p. 15`,
+  },
+  {
+    id: "fem-series",
+    kind: "series",
+    title: "Feminicídios no Brasil",
+    label: "Vítimas por ano, de 2016 a 2025",
+    unit: "vítimas",
+    points: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    values: [929, 1075, 1229, 1330, 1354, 1347, 1455, 1475, 1504, 1571],
+    src: `${ANUARIO}, gráfico 35, p. 159`,
+  },
+  {
+    id: "compare",
+    kind: "compare",
+    title: "Quem cometeu",
+    label: "Relação do autor com a vítima nos feminicídios de 2025",
+    data: [
+      { label: "Companheiro", value: 60.9 },
+      { label: "Ex-companheiro", value: 18.9 },
+      { label: "Outro familiar", value: 12.1 },
+      { label: "Outro conhecido", value: 5.3 },
+      { label: "Desconhecido", value: 2.8 },
+    ],
+    src: `${ANUARIO}, gráfico 39, p. 167`,
   },
 ];
-
-/* PROFILES B — perfis de reação ao stalking                         */
-export const PROFILES_B = {
-  blindada: {
-    title: "BLINDADA",
-    text: "Você registrou B.O., guardou provas e ativou rede de apoio. É o caminho mais seguro para romper o ciclo.",
-    color: "green",
-  },
-  alerta: {
-    title: "EM ALERTA",
-    text: "Você reconheceu os sinais, mas algumas atitudes ainda parecem excessivas. Manter a documentação é o próximo passo.",
-    color: "amber",
-  },
-  acomodada: {
-    title: "EM RISCO",
-    text: "Normalizou sinais que merecem atenção. Volte, releia o capítulo 3 e considere acionar a rede de proteção.",
-    color: "red",
-  },
-};
 
 export const ONBOARD_SLIDES = [
   { icon: Eye, text: "Você não está aqui para julgar." },
@@ -587,7 +557,7 @@ export const ENDINGS = {
   voz: {
     id: 'voz', n: 3, title: 'A VOZ',
     text: 'Você deu voz à situação. Nem sempre soube como agir, mas o fato de ter tentado já fez diferença. Às vezes, uma palavra é o que alguém precisa para começar a pedir ajuda.',
-    color: 'lilac',
+    color: 'lilacBright',
   },
   silencio: {
     id: 'silencio', n: 4, title: 'O SILÊNCIO',
@@ -611,7 +581,7 @@ export const ENDINGS = {
   },
   decoded: {
     id: 'decoded', n: 8, title: 'VOCÊ DECODIFICOU',
-    text: 'Você identificou todos os padrões, fez todas as escolhas certas e protegeu a vítima em cada momento. Este é o padrão que precisamos espalhar.',
+    text: 'Você reconheceu os sinais em cada capítulo e não colocou a vítima em risco. Este é o padrão que precisamos espalhar.',
     color: 'green',
   },
   terceiraPessoa: {

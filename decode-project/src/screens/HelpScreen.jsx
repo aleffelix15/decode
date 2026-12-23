@@ -1,85 +1,66 @@
-import { Phone, AlertTriangle, ExternalLink } from "lucide-react";
+import { AlertTriangle, ExternalLink } from "lucide-react";
 import { C, rgba } from "../theme";
 import { ScreenHeader, Panel } from "../components/ui";
+import { HelpChannels } from "../components/HelpChannels";
+
+const SERVICE_URL = "https://www.gov.br/pt-br/servicos/denunciar-e-buscar-ajuda-a-vitimas-de-violencia-contra-mulheres";
+
+function Block({ title, children }) {
+  return (
+    <Panel className="p-4 sm:p-5">
+      <h2 className="font-bold text-base mb-2" style={{ color: C.text }}>{title}</h2>
+      <div className="text-sm leading-relaxed flex flex-col gap-2" style={{ color: C.sub }}>{children}</div>
+    </Panel>
+  );
+}
 
 export function HelpScreen({ onBack }) {
   return (
     <div>
-      <ScreenHeader title="Ajuda e Suporte" onBack={onBack} />
+      <ScreenHeader title="Ajuda" onBack={onBack} />
       <div className="max-w-xl flex flex-col gap-3 sm:gap-4">
-        <Panel className="p-3.5 sm:p-4 border-l-4" style={{ borderLeftColor: C.lilac }}>
-          <p className="font-bold text-sm mb-2" style={{ color: C.text }}>Sobre o DECODE</p>
-          <p className="text-xs leading-relaxed" style={{ color: C.sub }}>
-            Você interpreta a rede de apoio — nunca a vítima ou o agressor. Em cada caso: perceba, decida, veja a consequência, aprenda e desbloqueie estratégias de proteção.
-          </p>
-        </Panel>
-
-        <Panel className="p-3.5 sm:p-4">
-          <p className="font-bold text-sm mb-2" style={{ color: C.text }}>Casos Disponíveis</p>
-          <p className="text-xs leading-relaxed" style={{ color: C.sub }}>
-            <strong>Sofia:</strong> durante o relacionamento amoroso.<br />
-            <strong>Marcos:</strong> perseguição e stalking digital após o término.<br />
-            Cada um revela um conjunto específico de sinais e exige abordagens distintas de apoio.
-          </p>
-        </Panel>
-
-        <Panel className="p-3.5 sm:p-4">
-          <p className="font-bold text-sm mb-2" style={{ color: C.text }}>Privacidade e Sigilo</p>
-          <p className="text-xs leading-relaxed" style={{ color: C.sub }}>
-            Não exigimos cadastro ou login. Nenhum dado pessoal é transmitido ou armazenado em servidores externos. Seu progresso existe apenas na sessão atual do seu navegador.
-          </p>
-        </Panel>
-
-        <Panel className="p-4 sm:p-5 border-l-4" style={{ borderLeftColor: C.red, background: rgba(C.red, 0.04) }}>
-          <div className="flex items-center gap-2 mb-2" style={{ color: C.red }}>
-            <AlertTriangle size={18} aria-hidden="true" />
-            <p className="font-bold text-sm">Precisa de Ajuda Real Imediata?</p>
+        <Panel className="p-4 sm:p-5" style={{ borderColor: rgba(C.red, 0.5) }}>
+          <div className="flex items-center gap-2 mb-2">
+            <AlertTriangle size={18} style={{ color: C.red }} aria-hidden="true" />
+            <h2 className="font-bold text-base" style={{ color: C.text }}>Precisa de ajuda agora?</h2>
           </div>
-          <p className="text-xs leading-relaxed mb-4" style={{ color: C.sub }}>
-            Em situações de perigo iminente ou violência física/psicológica em andamento, utilize os canais públicos gratuitos e confidenciais:
+          <p className="text-sm leading-relaxed mb-4" style={{ color: C.sub }}>
+            Os canais abaixo são públicos e gratuitos. Você também pode ligar para saber como ajudar outra pessoa.
           </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
-            <a
-              href="tel:180"
-              className="flex items-center justify-between p-3 rounded-lg border font-semibold text-xs focus:outline-none focus-visible:ring-2 transition-transform hover:scale-[1.01]"
-              style={{ background: C.panel2, borderColor: C.line, color: C.text }}
-            >
-              <div className="flex items-center gap-2">
-                <Phone size={15} style={{ color: C.lilac }} aria-hidden="true" />
-                <span>Central 180</span>
-              </div>
-              <span className="text-[10px] px-2 py-0.5 rounded font-bold" style={{ background: rgba(C.lilac, 0.2), color: C.lilac }}>LIGAR</span>
-            </a>
-
-            <a
-              href="tel:190"
-              className="flex items-center justify-between p-3 rounded-lg border font-semibold text-xs focus:outline-none focus-visible:ring-2 transition-transform hover:scale-[1.01]"
-              style={{ background: C.panel2, borderColor: rgba(C.red, 0.4), color: C.text }}
-            >
-              <div className="flex items-center gap-2">
-                <AlertTriangle size={15} style={{ color: C.red }} aria-hidden="true" />
-                <span>Polícia Militar 190</span>
-              </div>
-              <span className="text-[10px] px-2 py-0.5 rounded font-bold" style={{ background: rgba(C.red, 0.2), color: C.red }}>EMERGÊNCIA</span>
-            </a>
-          </div>
-
+          <HelpChannels />
           <a
-            href="https://www.gov.br/mulheres/pt-br/central-de-atendimento-a-mulher-ligue-180"
+            href={SERVICE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold focus:outline-none focus-visible:ring-2 rounded py-1"
-            style={{ color: C.lilac }}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold mt-3 py-2 rounded focus:outline-none focus-visible:ring-2"
+            style={{ color: C.lilacBright }}
           >
-            <span>Conheça os canais digitais do Ligue 180 (Gov.br)</span>
-            <ExternalLink size={12} aria-hidden="true" />
+            O que o Ligue 180 faz (gov.br)
+            <ExternalLink size={14} aria-hidden="true" />
           </a>
-
-          <p className="text-[11px] mt-4 pt-3 border-t" style={{ borderColor: C.line, color: C.sub }}>
-            Dica de segurança: Use a tecla <kbd className="px-1.5 py-0.5 rounded text-[10px] font-mono border" style={{ borderColor: C.line }}>ESC</kbd> duas vezes rápidas para ativar a <strong>Saída Rápida de Emergência</strong> a qualquer instante.
-          </p>
         </Panel>
+
+        <Block title="Se alguém olha seu celular ou computador">
+          <p>
+            O botão <strong style={{ color: C.text }}>SAIR</strong> troca esta página pelo Google na hora
+            <span className="hidden md:inline">, e apertar <kbd className="px-1.5 py-0.5 rounded text-xs font-mono border" style={{ borderColor: C.line }}>Esc</kbd> duas vezes faz o mesmo</span>.
+            Mas o endereço do DECODE continua no histórico do navegador, e nenhum site consegue apagar isso por você.
+          </p>
+          <p><strong style={{ color: C.text }}>Antes de entrar:</strong> abra o DECODE em uma aba anônima, que não salva o histórico no aparelho.</p>
+          <p><strong style={{ color: C.text }}>Depois de sair:</strong> abra o histórico do navegador, procure por “decode” e apague só essa página. Um histórico todo vazio pode chamar atenção.</p>
+          <p><strong style={{ color: C.text }}>Se desconfia que o aparelho é monitorado:</strong> use o de uma pessoa de confiança. Aplicativos espiões podem ver até a aba anônima.</p>
+        </Block>
+
+        <Block title="Seus dados">
+          <p>Não há cadastro, login nem ferramenta de rastreamento. Seu progresso existe só nesta aba e some quando você fecha ou recarrega a página.</p>
+        </Block>
+
+        <Block title="Sobre o DECODE">
+          <p>Você faz o papel da rede de apoio, nunca da vítima ou do agressor. Em cada caso, percebe os sinais, decide como agir e vê a consequência.</p>
+          <p><strong style={{ color: C.text }}>Sofia:</strong> durante o relacionamento.</p>
+          <p><strong style={{ color: C.text }}>Marcos:</strong> perseguição e controle digital depois do término.</p>
+          <p>As histórias são fictícias. O conteúdo é educativo e não substitui atendimento especializado.</p>
+        </Block>
       </div>
     </div>
   );

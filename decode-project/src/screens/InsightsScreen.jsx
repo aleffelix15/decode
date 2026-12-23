@@ -10,7 +10,7 @@ export function InsightsScreen({ unlockedInsights = new Set(), onBack }) {
     <div>
       <ScreenHeader title="Meus Insights" onBack={onBack} />
       <p className="text-sm mb-4 sm:mb-5 md:mb-6 leading-relaxed" style={{ color: C.sub }}>
-        Cada capítulo da história pode revelar um insight sobre sinais de violência.
+        Os capítulos das histórias e os Arquivos Recuperados revelam insights sobre sinais de violência.
       </p>
 
       <div className="mb-5 sm:mb-6">

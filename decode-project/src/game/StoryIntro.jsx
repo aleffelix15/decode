@@ -7,7 +7,7 @@ export function StoryIntro({ onStart, onExit, label = "A TERCEIRA PESSOA", subhe
     <div className="max-w-lg mx-auto text-center py-6 sm:py-8 md:py-10 px-1">
       <ScreenHeader title="" onBack={onExit} />
       <div className="p-4 sm:p-5 rounded-2xl inline-flex mb-4 sm:mb-5" style={{ background: rgba(C.lilac, 0.12) }}>
-        <MessageCircle size={32} className="sm:w-9 sm:h-9" style={{ color: C.lilac }} aria-hidden="true" />
+        <MessageCircle size={32} className="sm:w-9 sm:h-9" style={{ color: C.lilacBright }} aria-hidden="true" />
       </div>
       <GlitchTitle size="text-2xl xs:text-3xl sm:text-4xl md:text-5xl">{label}</GlitchTitle>
       <p className="mt-3 sm:mt-4 text-sm leading-relaxed" style={{ color: C.sub }}>

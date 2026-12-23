@@ -17,10 +17,6 @@ export default {
         "13": "3.25rem",
         "15": "3.75rem",
       },
-      fontSize: {
-        "2xs": "0.625rem",
-        "3xs": "0.5rem",
-      },
       maxWidth: {
         "prose": "65ch",
         "screen-sm": "540px",

@@ -1,10 +1,10 @@
 import { MessageCircle, ShieldCheck, Radio, FileWarning, Lock, BarChart3, Smartphone, Zap, Clock } from "lucide-react";
 import { C, rgba } from "../theme";
-import { ScreenHeader, Panel, ProgressBar } from "../components/ui";
+import { Panel, ProgressBar } from "../components/ui";
 import { SectionEyebrow } from "../components/SectionEyebrow";
 import { ProgressRing } from "../components/ProgressRing";
 
-export function StoryEntryCard({ tag, title, desc, story, onClick, accent = C.lilac }) {
+export function StoryEntryCard({ tag, title, desc, story, onClick, accent = C.lilacBright }) {
   const chapter = story?.chapter || 0;
   const finished = !!story?.finished;
 
@@ -13,13 +13,13 @@ export function StoryEntryCard({ tag, title, desc, story, onClick, accent = C.li
       <div className="absolute inset-0 pointer-events-none opacity-60" style={{ background: `radial-gradient(circle at 90% 0%, ${rgba(accent, 0.18)}, transparent 60%)` }} />
       <div className="relative">
         <div className="flex items-center justify-between mb-3 gap-2">
-          <span className="text-[10px] font-bold tracking-widest truncate" style={{ color: C.sub }}>{tag}</span>
+          <span className="text-xs font-bold tracking-widest truncate" style={{ color: C.sub }}>{tag}</span>
           <MessageCircle size={16} style={{ color: accent }} className="shrink-0" aria-hidden="true" />
         </div>
         <p className="font-bold text-base leading-snug" style={{ color: C.text }}>{title}</p>
-        <p className="text-xs mt-1 mb-4 leading-relaxed" style={{ color: C.sub }}>{desc}</p>
+        <p className="text-sm mt-1 mb-4 leading-relaxed" style={{ color: C.sub }}>{desc}</p>
         <ProgressBar value={chapter} max={5} color={accent} label={`Progresso ${title}: capítulo ${chapter} de 5`} />
-        <p className="text-[11px] mt-1.5 font-semibold" style={{ color: C.sub }}>
+        <p className="text-xs mt-1.5 font-semibold" style={{ color: C.sub }}>
           {finished ? "Concluído — SISTEMA DECODED" : chapter === 0 ? "Ainda não iniciado" : `Capítulo ${chapter}/5`}
         </p>
       </div>
@@ -33,9 +33,8 @@ export function Dashboard({ storySofia, storyMarcos, unlockedInsights = new Set(
 
   return (
     <div>
-      <ScreenHeader title="" right={null} />
       <div className="mb-6 sm:mb-8">
-        <p className="text-lg xs:text-xl sm:text-2xl font-bold leading-tight" style={{ color: C.text }}>Olá, Guardiã(o).</p>
+        <h1 className="text-xl sm:text-2xl font-bold leading-tight pr-24" style={{ color: C.text }}>Olá, Guardiã(o).</h1>
         <p className="text-xs sm:text-sm mt-1" style={{ color: C.sub }}>Cada escolha pode ajudar alguém. Cada padrão, uma chave.</p>
       </div>
 
@@ -43,18 +42,18 @@ export function Dashboard({ storySofia, storyMarcos, unlockedInsights = new Set(
         <Panel className="p-4 flex items-center gap-4">
           <ProgressRing value={totalChapters} max={10} size={64} stroke={6} label={`${totalChapters} de 10 capítulos jogados`} />
           <div>
-            <p className="text-[11px] font-bold tracking-widest mb-1" style={{ color: C.sub }}>PROGRESSO</p>
+            <p className="text-xs font-bold tracking-widest mb-1" style={{ color: C.sub }}>PROGRESSO</p>
             <p className="font-bold" style={{ color: C.text }}>{totalChapters}/10 capítulos</p>
-            <p className="text-[10px] mt-0.5" style={{ color: C.sub }}>2 casos · 5 cada</p>
+            <p className="text-xs mt-0.5" style={{ color: C.sub }}>2 casos · 5 cada</p>
           </div>
         </Panel>
         <Panel className="p-4 flex items-center justify-between">
           <div>
-            <p className="text-[11px] font-bold tracking-widest mb-2" style={{ color: C.sub }}>ESCUDO</p>
+            <p className="text-xs font-bold tracking-widest mb-2" style={{ color: C.sub }}>ESCUDO</p>
             <p className="font-bold" style={{ color: C.text }}>{totalInsights}/11 insights</p>
-            <p className="text-[10px] mt-0.5" style={{ color: C.sub }}>6 de Sofia + 5 de Marcos</p>
+            <p className="text-xs mt-0.5" style={{ color: C.sub }}>6 de Sofia + 5 de Marcos</p>
           </div>
-          <ShieldCheck size={28} style={{ color: C.lilac }} aria-hidden="true" />
+          <ShieldCheck size={28} style={{ color: C.lilacBright }} aria-hidden="true" />
         </Panel>
       </div>
 
@@ -66,7 +65,7 @@ export function Dashboard({ storySofia, storyMarcos, unlockedInsights = new Set(
           desc="Acompanhe a história de Sofia e aprenda a perceber os sinais."
           story={storySofia}
           onClick={onPlaySofia}
-          accent={C.lilac}
+          accent={C.lilacBright}
         />
         <StoryEntryCard
           tag="CASO 02 — O SILÊNCIO DEPOIS"
@@ -82,10 +81,10 @@ export function Dashboard({ storySofia, storyMarcos, unlockedInsights = new Set(
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-8">
         <ModuleCard icon={Zap} title="Triagem Rápida" desc="10 relatos. Ok, alerta ou contexto?" onClick={onTriagem} accent={C.amber} />
         <ModuleCard icon={Clock} title="Linha do Tempo" desc="Ordene os eventos do pós-término" onClick={() => go("timeline")} accent={C.lilacBright} />
-        <ModuleCard icon={Smartphone} title="Arquivos Recuperados" desc="Análise de conversas reais" onClick={() => go("recovered")} accent={C.lilac} />
-        <ModuleCard icon={Radio} title="O Algoritmo" desc="Quando o feed vira tóxico" onClick={() => go("algorithm")} accent={C.lilac} />
-        <ModuleCard icon={FileWarning} title="Arquivos Ocultos" desc="Frases do cotidiano decodificadas" onClick={() => go("hiddenfiles")} accent={C.lilac} />
-        <ModuleCard icon={Lock} title="Firewall" desc="Leis e direitos" onClick={() => go("firewall")} accent={C.lilac} />
+        <ModuleCard icon={Smartphone} title="Arquivos Recuperados" desc="Análise de conversas fictícias" onClick={() => go("recovered")} accent={C.lilacBright} />
+        <ModuleCard icon={Radio} title="O Algoritmo" desc="Quando o feed vira tóxico" onClick={() => go("algorithm")} accent={C.lilacBright} />
+        <ModuleCard icon={FileWarning} title="Arquivos Ocultos" desc="Frases do cotidiano decodificadas" onClick={() => go("hiddenfiles")} accent={C.lilacBright} />
+        <ModuleCard icon={Lock} title="Firewall" desc="Leis e direitos" onClick={() => go("firewall")} accent={C.lilacBright} />
       </div>
 
       <div className="mb-3"><SectionEyebrow color={C.green} accent>DECODE // MÓDULO — DADOS</SectionEyebrow></div>
@@ -96,7 +95,7 @@ export function Dashboard({ storySofia, storyMarcos, unlockedInsights = new Set(
   );
 }
 
-function ModuleCard({ icon: Icon, title, desc, onClick, accent = C.lilac }) {
+function ModuleCard({ icon: Icon, title, desc, onClick, accent = C.lilacBright }) {
   return (
     <button
       onClick={onClick}
@@ -113,8 +112,8 @@ function ModuleCard({ icon: Icon, title, desc, onClick, accent = C.lilac }) {
         <Icon size={16} className="sm:w-5 sm:h-5" style={{ color: accent }} aria-hidden="true" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-xs xs:text-sm sm:text-sm" style={{ color: C.text }}>{title}</p>
-        <p className="text-[11px] xs:text-xs leading-tight" style={{ color: C.sub }}>{desc}</p>
+        <p className="font-bold text-sm" style={{ color: C.text }}>{title}</p>
+        <p className="text-sm leading-snug" style={{ color: C.sub }}>{desc}</p>
       </div>
     </button>
   );

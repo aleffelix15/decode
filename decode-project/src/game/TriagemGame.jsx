@@ -1,24 +1,12 @@
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { CheckCircle2, AlertTriangle, HelpCircle, RotateCcw } from "lucide-react";
 import { C, rgba } from "../theme";
 import { Panel, ProgressBar, PrimaryButton, GhostButton } from "../components/ui";
 import { TRIAGEM_CARDS, TRIAGEM_TRIAGE_OPTIONS } from "../data";
+import { buildTriagemDeck } from "./triagemDeck";
 
 export function TriagemGame() {
-  const deck = useMemo(() => {
-    const a = [...TRIAGEM_CARDS].slice(0, 10);
-    let s = 1234567;
-    const rand = () => {
-      s = (s * 1103515245 + 12345) & 0x7fffffff;
-      return s / 0x7fffffff;
-    };
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(rand() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }, []);
-
+  const [deck, setDeck] = useState(() => buildTriagemDeck(TRIAGEM_CARDS));
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState(null);
   const [score, setScore] = useState(0);
@@ -46,6 +34,7 @@ export function TriagemGame() {
   };
 
   const restart = () => {
+    setDeck(buildTriagemDeck(TRIAGEM_CARDS));
     setI(0);
     setPicked(null);
     setScore(0);
@@ -64,7 +53,7 @@ export function TriagemGame() {
   return (
     <div className="max-w-xl w-full">
       <ProgressBar value={i} max={deck.length} label={`Rodada ${i + 1} de ${deck.length}`} />
-      <p className="text-[11px] mt-1.5 font-bold tracking-widest" style={{ color: C.sub }}>
+      <p className="text-xs mt-1.5 font-bold tracking-widest" style={{ color: C.sub }}>
         RODADA {i + 1}/{deck.length} · ACERTOS: {score}
       </p>
 
@@ -78,7 +67,7 @@ export function TriagemGame() {
             : C.line,
         }}
       >
-        <p className="text-[10px] sm:text-[11px] font-bold tracking-widest mb-3" style={{ color: C.lilac }}>
+        <p className="text-xs font-bold tracking-widest mb-3" style={{ color: C.lilacBright }}>
           RELATO
         </p>
         <p className="text-sm sm:text-base leading-relaxed break-words" style={{ color: C.text }}>
@@ -86,7 +75,7 @@ export function TriagemGame() {
         </p>
       </Panel>
 
-      <p className="text-[11px] sm:text-xs mt-4 mb-2 font-bold tracking-widest" style={{ color: C.sub }}>
+      <p className="text-xs mt-4 mb-2 font-bold tracking-widest" style={{ color: C.sub }}>
         COMO VOCÊ CLASSIFICA?
       </p>
       <div className="grid sm:grid-cols-3 gap-2 sm:gap-3">
@@ -143,7 +132,7 @@ export function TriagemGame() {
               {isCorrect ? "ACERTOU" : "REVEJA"}
             </p>
           </div>
-          <p className="text-xs leading-relaxed" style={{ color: C.sub }}>
+          <p className="text-sm leading-relaxed" style={{ color: C.sub }}>
             {card.reason}
           </p>
           <PrimaryButton onClick={next} className="mt-3 w-full">
@@ -162,7 +151,7 @@ function ResultPanel({ score, total, history, onRestart }) {
   return (
     <div className="max-w-2xl w-full">
       <Panel className="p-5 sm:p-6 text-center mb-5" style={{ borderColor: rgba(tone, 0.45) }}>
-        <p className="text-[11px] font-bold tracking-widest mb-2" style={{ color: C.lilac }}>TRIAGEM CONCLUÍDA</p>
+        <p className="text-xs font-bold tracking-widest mb-2" style={{ color: C.lilacBright }}>TRIAGEM CONCLUÍDA</p>
         <p
           className="text-4xl sm:text-5xl font-black"
           style={{ color: tone, fontFamily: "'IBM Plex Mono', monospace", textShadow: `0 0 24px ${rgba(tone, 0.4)}` }}
@@ -198,8 +187,8 @@ function ResultPanel({ score, total, history, onRestart }) {
               <HelpCircle size={14} style={{ color: C.red, marginTop: 2 }} className="shrink-0" aria-hidden="true" />
             )}
             <div className="min-w-0 flex-1">
-              <p className="text-xs leading-snug" style={{ color: C.text }}>{h.card.text}</p>
-              <p className="text-[10px] mt-0.5" style={{ color: C.sub }}>
+              <p className="text-sm leading-snug" style={{ color: C.text }}>{h.card.text}</p>
+              <p className="text-xs mt-0.5" style={{ color: C.sub }}>
                 Resposta: {h.card.type === "ok" ? "normal" : h.card.type === "red" ? "alerta" : "depende"} · Você: {h.picked === "ok" ? "normal" : h.picked === "red" ? "alerta" : "depende"}
               </p>
             </div>

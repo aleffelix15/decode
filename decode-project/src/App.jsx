@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import { LogOut } from "lucide-react";
 import { C, rgba } from "./theme";
-import { INSIGHT_BY_ID } from "./data";
+import { CHAPTER4, CHAPTERS_B, INSIGHT_BY_ID } from "./data";
+import { executePanicExit } from "./quickExit";
 
 import { Sidebar, MobileNav } from "./components/Nav";
-import { ExitOverlay, executePanicExit } from "./components/ExitOverlay";
+import { QuickExit } from "./components/QuickExit";
 import { BackdropGradient } from "./components/BackdropGradient";
 
 import { Landing } from "./screens/Landing";
@@ -18,7 +18,6 @@ import { HelpScreen } from "./screens/HelpScreen";
 import { AlgorithmScreen } from "./screens/AlgorithmScreen";
 import { HiddenFilesScreen } from "./screens/HiddenFilesScreen";
 import { FirewallScreen } from "./screens/FirewallScreen";
-import { DataDashboardScreen } from "./screens/DataDashboardScreen";
 import { RecoveredFilesScreen } from "./screens/RecoveredFilesScreen";
 import { TriagemScreen } from "./screens/TriagemScreen";
 import { TimelineScreen } from "./screens/TimelineScreen";
@@ -27,29 +26,26 @@ import { DataLabScreen } from "./screens/DataLabScreen";
 import { NarrativeGame } from "./game/NarrativeGame";
 import { MarcosStory } from "./game/MarcosStory";
 
+const newCase = () => ({
+  chapter: 0,
+  finished: false,
+  detected: new Set(),
+  metrics: { awareness: 0, support: 0, risk: 0, hits: 0 },
+});
+
+/* Padrões que o capítulo 4 de cada caso revela sozinho. */
+const CHAPTER4_PATTERNS = { sofia: CHAPTER4.patternIds, marcos: CHAPTERS_B[3].patternIds };
+
 export default function App() {
   const [screen, setScreen] = useState("landing");
+  /* "intro", capítulo de 0 a 4, ou "result", sempre do caso ativo. */
   const [stage, setStage] = useState("intro");
   const [activeCase, setActiveCase] = useState("sofia");
-  const [storySofia, setStorySofia] = useState({ chapter: 0, finished: false });
-  const [storyMarcos, setStoryMarcos] = useState({ chapter: 0, finished: false });
-  const [detectedSofia, setDetectedSofia] = useState(new Set());
-  const [detectedMarcos, setDetectedMarcos] = useState(new Set());
+  const [cases, setCases] = useState(() => ({ sofia: newCase(), marcos: newCase() }));
   const [unlockedInsights, setUnlockedInsights] = useState(new Set());
-  const [profileId, setProfileId] = useState(null);
-  const [profileIdMarcos, setProfileIdMarcos] = useState(null);
-  const [exitOpen, setExitOpen] = useState(false);
-  const [metricsSofia, setMetricsSofia] = useState({ awareness: 0, support: 0, risk: 0 });
-  const [metricsMarcos, setMetricsMarcos] = useState({ awareness: 0, support: 0, risk: 0 });
-  const [finalMetricsSofia, setFinalMetricsSofia] = useState(null);
-  const [finalMetricsMarcos, setFinalMetricsMarcos] = useState(null);
 
   const escCount = useRef(0);
   const escTimer = useRef(null);
-
-  const detected = activeCase === "sofia" ? detectedSofia : detectedMarcos;
-  const setDetected = activeCase === "sofia" ? setDetectedSofia : setDetectedMarcos;
-  const currentStory = activeCase === "sofia" ? storySofia : storyMarcos;
 
   const ORIGINAL_TITLE = "DECODE — Descriptografando a Violência";
   const CAMOUFLAGE_TITLE = "Pesquisa - Web";
@@ -91,106 +87,56 @@ export default function App() {
 
   const go = (s) => setScreen(s);
 
-  const unlockPattern = (patternId) => {
-    if (!patternId) return;
-    setDetected((prev) => new Set(prev).add(patternId));
-    if (INSIGHT_BY_ID[patternId]) {
-      setUnlockedInsights((prev) => new Set(prev).add(patternId));
-    }
+  const unlockInsights = (ids) => {
+    setUnlockedInsights((prev) => new Set([...prev, ...ids.filter((id) => INSIGHT_BY_ID[id])]));
   };
 
-  const openStory = () => {
-    setScreen("game");
-    if (currentStory.finished) {
-      setStage("result");
-    } else if (currentStory.chapter === 0) {
-      setStage("intro");
-    } else {
-      setStage(currentStory.chapter);
-    }
+  /* Registra o avanço do caso ativo: novos padrões e o que mais mudou. */
+  const updateCase = (patterns, change) => {
+    setCases((prev) => {
+      const current = prev[activeCase];
+      return {
+        ...prev,
+        [activeCase]: { ...current, detected: new Set([...current.detected, ...patterns]), ...change(current) },
+      };
+    });
+    unlockInsights(patterns);
   };
 
-  const openMarcos = () => {
-    setActiveCase("marcos");
+  const openCase = (id) => {
+    const { chapter, finished } = cases[id];
+    setActiveCase(id);
     setScreen("game");
-    if (storyMarcos.finished) setStage("b-result");
-    else if (storyMarcos.chapter === 0) setStage("b-intro");
-    else setStage(`b-${storyMarcos.chapter}`);
+    setStage(finished ? "result" : chapter === 0 ? "intro" : chapter);
   };
 
   const handleChapterDone = (payload, impact) => {
-    if (activeCase === "sofia") handleSofiaChapterDone(payload, impact);
-    else handleMarcosChapterDone(payload, impact);
-  };
-
-  const handleSofiaChapterDone = (payload, impact) => {
-    if (stage === "intro") { setStage(0); return; }
-    if (stage === 0 || stage === 1 || stage === 2) {
-      unlockPattern(payload);
-      if (impact) {
-        setMetricsSofia((m) => ({ awareness: m.awareness + (impact.awareness || 0), support: m.support + (impact.support || 0), risk: m.risk + (impact.risk || 0) }));
-      }
+    if (stage === "intro") {
+      setStage(0);
+    } else if (stage <= 2) {
       const next = stage + 1;
-      setStorySofia((s) => ({ ...s, chapter: next }));
+      updateCase(payload ? [payload] : [], ({ metrics: m }) => ({
+        chapter: next,
+        metrics: {
+          awareness: m.awareness + impact.awareness,
+          support: m.support + impact.support,
+          risk: m.risk + impact.risk,
+          hits: m.hits + (payload ? 1 : 0),
+        },
+      }));
       setStage(next);
-      return;
-    }
-    if (stage === 3) {
-      unlockPattern("psicologica");
-      unlockPattern("ciclo");
-      setDetectedSofia((prev) => new Set(prev).add("patrimonial"));
-      setStorySofia((s) => ({ ...s, chapter: 4 }));
+    } else if (stage === 3) {
+      updateCase(CHAPTER4_PATTERNS[activeCase], () => ({ chapter: 4 }));
       setStage(4);
-      return;
-    }
-    if (stage === 4) {
-      const { good = 0, bad = 0, manipulacaoDetected = false } = payload || {};
-      if (manipulacaoDetected) unlockPattern("manipulacao");
-      const earlyScore = ["controle", "privacidade", "isolamento"].filter((id) => detectedSofia.has(id)).length;
-      const total = earlyScore + good - bad;
-      const profile = total >= 6 ? "apoio" : total >= 2 ? "alerta" : "invisiveis";
-      setProfileId(profile);
-      const allPatterns = ["controle", "privacidade", "isolamento", "psicologica", "ciclo", "manipulacao"].every(
-        (id) => detectedSofia.has(id) || (id === "manipulacao" && manipulacaoDetected)
-      );
-      setFinalMetricsSofia({ ...metricsSofia, good, bad, allPatterns });
-      setStorySofia({ chapter: 5, finished: true });
+    } else {
+      const { ids, ...decision } = payload;
+      const listened = ids.includes("acolher") && !ids.includes("culpar");
+      updateCase(listened ? ["manipulacao"] : [], ({ metrics }) => ({
+        chapter: 5,
+        finished: true,
+        metrics: { ...metrics, ...decision },
+      }));
       setStage("result");
-    }
-  };
-
-  const handleMarcosChapterDone = (payload, impact) => {
-    if (stage === "b-intro") { setStage("b-0"); return; }
-    if (stage === "b-0" || stage === "b-1" || stage === "b-2") {
-      unlockPattern(payload);
-      if (impact) {
-        setMetricsMarcos((m) => ({ awareness: m.awareness + (impact.awareness || 0), support: m.support + (impact.support || 0), risk: m.risk + (impact.risk || 0) }));
-      }
-      const next = Number(stage.slice(2)) + 1;
-      setStoryMarcos((s) => ({ ...s, chapter: next }));
-      setStage(`b-${next}`);
-      return;
-    }
-    if (stage === "b-3") {
-      unlockPattern("chantagem");
-      unlockPattern("ameaca-indireta");
-      setStoryMarcos((s) => ({ ...s, chapter: 4 }));
-      setStage("b-4");
-      return;
-    }
-    if (stage === "b-4") {
-      const { good = 0, bad = 0, manipulacaoDetected = false } = payload || {};
-      if (manipulacaoDetected) unlockPattern("stalkerware");
-      const earlyScore = ["stalking", "dependencia", "stalkerware"].filter((id) => detectedMarcos.has(id)).length;
-      const total = earlyScore + good - bad;
-      const profile = total >= 5 ? "blindada" : total >= 2 ? "alerta" : "acomodada";
-      setProfileIdMarcos(profile);
-      const allPatterns = ["stalking", "dependencia", "stalkerware", "chantagem", "ameaca-indireta"].every(
-        (id) => detectedMarcos.has(id) || (id === "stalkerware" && manipulacaoDetected)
-      );
-      setFinalMetricsMarcos({ ...metricsMarcos, good, bad, allPatterns });
-      setStoryMarcos({ chapter: 5, finished: true });
-      setStage("b-result");
     }
   };
 
@@ -198,7 +144,7 @@ export default function App() {
 
   const backdropStage = (() => {
     if (screen === "landing" || screen === "onboarding") return "landing";
-    if (screen === "game" && (stage === "result" || stage === "b-result")) return "result";
+    if (screen === "game" && stage === "result") return "result";
     if (screen === "game") return "story";
     if (screen === "datalab") return "data";
     return "module";
@@ -214,12 +160,12 @@ export default function App() {
     if (screen === "dashboard") {
       body = (
         <Dashboard
-          storySofia={storySofia}
-          storyMarcos={storyMarcos}
+          storySofia={cases.sofia}
+          storyMarcos={cases.marcos}
           unlockedInsights={unlockedInsights}
           go={go}
-          onPlaySofia={() => { setActiveCase("sofia"); openStory(); }}
-          onPlayMarcos={openMarcos}
+          onPlaySofia={() => openCase("sofia")}
+          onPlayMarcos={() => openCase("marcos")}
           onTriagem={() => go("triagem")}
           onDataLab={() => go("datalab")}
         />
@@ -227,25 +173,25 @@ export default function App() {
     } else if (screen === "levels") {
       body = (
         <CaseSelectScreen
-          storySofia={storySofia}
-          storyMarcos={storyMarcos}
+          storySofia={cases.sofia}
+          storyMarcos={cases.marcos}
           onBack={() => go("dashboard")}
-          onPlaySofia={() => { setActiveCase("sofia"); openStory(); }}
-          onPlayMarcos={openMarcos}
+          onPlaySofia={() => openCase("sofia")}
+          onPlayMarcos={() => openCase("marcos")}
         />
       );
     } else if (screen === "levelselect") {
       body = (
         <LevelSelect
-          story={activeCase === "sofia" ? storySofia : storyMarcos}
-          onPlay={openStory}
+          story={cases[activeCase]}
+          onPlay={() => openCase(activeCase)}
           onBack={() => go("dashboard")}
         />
       );
     } else if (screen === "insights") {
       body = <InsightsScreen unlockedInsights={unlockedInsights} onBack={() => go("dashboard")} />;
     } else if (screen === "shield") {
-      body = <ShieldScreen storySofia={storySofia} storyMarcos={storyMarcos} unlockedInsights={unlockedInsights} onBack={() => go("dashboard")} />;
+      body = <ShieldScreen storySofia={cases.sofia} storyMarcos={cases.marcos} unlockedInsights={unlockedInsights} onBack={() => go("dashboard")} />;
     } else if (screen === "help") {
       body = <HelpScreen onBack={() => go("dashboard")} />;
     } else if (screen === "algorithm") {
@@ -254,50 +200,34 @@ export default function App() {
       body = <HiddenFilesScreen onBack={() => go("dashboard")} />;
     } else if (screen === "firewall") {
       body = <FirewallScreen onBack={() => go("dashboard")} />;
-    } else if (screen === "data") {
-      body = <DataDashboardScreen onBack={() => go("dashboard")} />;
     } else if (screen === "datalab") {
       body = <DataLabScreen onBack={() => go("dashboard")} />;
     } else if (screen === "recovered") {
-      body = <RecoveredFilesScreen onDiscover={unlockPattern} onBack={() => go("dashboard")} />;
+      body = <RecoveredFilesScreen onDiscover={(id) => unlockInsights([id])} onBack={() => go("dashboard")} />;
     } else if (screen === "triagem") {
       body = <TriagemScreen onBack={() => go("dashboard")} />;
     } else if (screen === "timeline") {
       body = <TimelineScreen onBack={() => go("dashboard")} />;
     } else if (screen === "game") {
       const onExit = () => setScreen("dashboard");
-      if (activeCase === "marcos") {
-        body = (
-          <MarcosStory
-            stage={stage}
-            detected={detectedMarcos}
-            profileId={profileIdMarcos}
-            metrics={finalMetricsMarcos}
-            onChapterDone={handleChapterDone}
-            onExit={onExit}
-            onModule={onModule}
-          />
-        );
-      } else {
-        body = (
-          <NarrativeGame
-            stage={stage}
-            detected={detectedSofia}
-            profileId={profileId}
-            metrics={finalMetricsSofia}
-            onChapterDone={handleChapterDone}
-            onExit={onExit}
-            onModule={onModule}
-          />
-        );
-      }
+      const Story = activeCase === "marcos" ? MarcosStory : NarrativeGame;
+      body = (
+        <Story
+          stage={stage}
+          detected={cases[activeCase].detected}
+          metrics={cases[activeCase].metrics}
+          onChapterDone={handleChapterDone}
+          onExit={onExit}
+          onModule={onModule}
+        />
+      );
     }
 
     content = (
       <div className="relative flex min-h-screen w-full">
         <BackdropGradient stage={backdropStage} />
         <div className="relative z-10 flex min-h-screen w-full">
-          <Sidebar screen={screen} go={go} onExit={() => setExitOpen(true)} />
+          <Sidebar screen={screen} go={go} />
           <main
             id="main-content"
             tabIndex={-1}
@@ -307,40 +237,28 @@ export default function App() {
             }}
           >
             {body}
+            <footer className="mt-10 text-xs text-center" style={{ color: C.sub }}>
+              DECODE · Agosto Lilás. Não guardamos dados pessoais.
+            </footer>
           </main>
           <MobileNav screen={screen} go={go} />
-          <button
-            onClick={() => setExitOpen(true)}
-            aria-label="Saída rápida de emergência"
-            className="md:hidden fixed right-3 sm:right-4 z-20 min-h-[40px] min-w-[40px] xs:min-h-[44px] xs:min-w-[44px] px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold flex items-center gap-1 sm:gap-1.5 focus:outline-none focus-visible:ring-2 shadow-lg"
-            style={{
-              top: "max(0.75rem, env(safe-area-inset-top, 0px))",
-              background: rgba(C.red, 0.18),
-              color: C.red,
-              border: `1px solid ${rgba(C.red, 0.4)}`,
-              backdropFilter: "blur(8px)",
-              WebkitBackdropFilter: "blur(8px)",
-            }}
-          >
-            <LogOut size={14} aria-hidden="true" className="sm:w-3.5 sm:h-3.5" /> SAIR
-          </button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen w-full" style={{ background: C.bg, color: C.text, fontFamily: "'Manrope', system-ui, -apple-system, sans-serif" }}>
+    <div className="min-h-screen w-full" style={{ background: C.bg, color: C.text, fontFamily: "'Manrope Variable', system-ui, -apple-system, sans-serif" }}>
       <style>{`
         @media (prefers-reduced-motion: reduce) {
           * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
         }
-        button:focus-visible { outline: 2px solid ${C.lilac}; outline-offset: 2px; }
+        button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid ${C.lilacBright}; outline-offset: 2px; }
         :focus-visible { --tw-ring-color: ${rgba(C.lilac, 0.5)}; }
         .skip-link {
           position: absolute; top: -100px; left: 1rem; z-index: 100;
           background: ${C.lilac}; color: #fff; padding: 0.6rem 1rem;
-          border-radius: 0.5rem; font-weight: 700; font-size: 0.8rem;
+          border-radius: 0.5rem; font-weight: 700; font-size: 0.875rem;
           transition: top 0.15s ease;
         }
         .skip-link:focus { top: 1rem; }
@@ -349,18 +267,7 @@ export default function App() {
         <a href="#main-content" className="skip-link">Pular para o conteúdo</a>
       )}
       {content}
-      {exitOpen && <ExitOverlay onClose={() => setExitOpen(false)} />}
-      {screen !== "landing" && screen !== "onboarding" && (
-        <div
-          className="hidden md:block fixed left-0 right-0 text-center pointer-events-none"
-          style={{
-            bottom: "max(0.5rem, env(safe-area-inset-bottom, 0px))",
-            zIndex: 5,
-          }}
-        >
-          <span className="text-[10px]" style={{ color: rgba(C.sub, 0.6) }}>DECODE · Agosto Lilás — não armazenamos dados pessoais</span>
-        </div>
-      )}
+      <QuickExit />
     </div>
   );
 }

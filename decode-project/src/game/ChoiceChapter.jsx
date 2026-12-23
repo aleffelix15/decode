@@ -7,7 +7,7 @@ import { PatternReveal } from "./PatternReveal";
 import { INSIGHT_BY_ID } from "../data";
 
 export function ChoiceChapter({ chapter, detected, onChapterDone, onExit }) {
-  const { visible, typing } = useTypedMessages(chapter.messages, chapter.key);
+  const { visible, typing, skip } = useTypedMessages(chapter.messages, chapter.key);
   const [choice, setChoice] = useState(null);
   const [showConsequence, setShowConsequence] = useState(false);
   const [revealing, setRevealing] = useState(false);
@@ -41,7 +41,7 @@ export function ChoiceChapter({ chapter, detected, onChapterDone, onExit }) {
       />
       <ChapterSubtitle>{chapter.title}</ChapterSubtitle>
       <div className="sm:hidden mb-4"><ProgressBar value={chapter.n - 1 + (answered ? 1 : 0)} max={5} /></div>
-      <ChatShell transition={chapter.transition} messages={chapter.messages} visibleMsgs={visible} typing={typing} name={charName} initial={charInitial}>
+      <ChatShell transition={chapter.transition} messages={chapter.messages} visibleMsgs={visible} typing={typing} onSkip={skip} name={charName} initial={charInitial}>
         {allMsgsShown && !showConsequence && (
           <Panel className="p-3.5 sm:p-4 w-full max-w-xl animate-fade-in">
             <p className="font-bold text-sm mb-3 leading-snug" style={{ color: C.text }}>{chapter.question}</p>
@@ -63,7 +63,7 @@ export function ChoiceChapter({ chapter, detected, onChapterDone, onExit }) {
                       boxShadow: isSelected ? `0 0 16px ${rgba(C.lilac, 0.25)}` : "none"
                     }}
                   >
-                    <span className="font-bold mr-2" style={{ color: C.lilac }}>{String.fromCharCode(65 + i)}</span>
+                    <span className="font-bold mr-2" style={{ color: C.lilacBright }}>{String.fromCharCode(65 + i)}</span>
                     {o.text}
                   </button>
                 );
@@ -83,7 +83,7 @@ export function ChoiceChapter({ chapter, detected, onChapterDone, onExit }) {
               <div className="flex items-center gap-2 mt-3 p-3 rounded-lg" style={{ background: rgba(C.lilac, 0.1) }}>
                 {INSIGHT_BY_ID[opt.pattern] && (
                   <>
-                    {React.createElement(INSIGHT_BY_ID[opt.pattern].icon, { size: 16, style: { color: C.lilac } })}
+                    {React.createElement(INSIGHT_BY_ID[opt.pattern].icon, { size: 16, style: { color: C.lilacBright } })}
                     <span className="text-xs font-semibold break-words" style={{ color: C.text }}>{INSIGHT_BY_ID[opt.pattern].title}</span>
                   </>
                 )}

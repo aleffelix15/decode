@@ -61,7 +61,7 @@ export function ProgressRing({
         </div>
       </div>
       {label && (
-        <p className="text-[10px] font-bold tracking-widest text-center" style={{ color: C.sub }}>
+        <p className="text-xs font-bold tracking-widest text-center" style={{ color: C.sub }}>
           {label}
         </p>
       )}

@@ -24,10 +24,10 @@ export function HiddenFilesScreen({ onBack }) {
           >
             <div className="flex items-center gap-2 mb-2" style={{ color: C.sub }}>
               <FileWarning size={14} aria-hidden="true" className="shrink-0" />
-              <span className="text-[10px] font-bold tracking-widest">ARQUIVO {i + 1}</span>
+              <span className="text-xs font-bold tracking-widest">ARQUIVO {i + 1}</span>
             </div>
             <p className="text-sm font-semibold" style={{ color: C.text }}>{f.text}</p>
-            {open[i] && <p className="text-xs font-bold mt-3 pt-3 border-t break-words" style={{ color: C.lilac, borderColor: C.line }}>{f.reveal}</p>}
+            {open[i] && <p className="text-xs font-bold mt-3 pt-3 border-t break-words" style={{ color: C.lilacBright, borderColor: C.line }}>{f.reveal}</p>}
           </button>
         ))}
       </div>

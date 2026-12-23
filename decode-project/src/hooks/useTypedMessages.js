@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 
+/* Revela as mensagens uma a uma, como numa conversa. `skip` mostra o resto
+   de uma vez, para quem já leu ou lê mais rápido. */
 export function useTypedMessages(messages = [], resetKey) {
   const total = Array.isArray(messages) ? messages.length : 0;
   const [visible, setVisible] = useState(0);
@@ -35,5 +37,5 @@ export function useTypedMessages(messages = [], resetKey) {
     return () => clearTimeout(timer);
   }, [visible, total, resetKey]);
 
-  return { visible, typing: typing && visible < total };
+  return { visible, typing: typing && visible < total, skip: () => setVisible(total) };
 }

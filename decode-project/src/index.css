@@ -13,7 +13,7 @@ html {
 }
 
 body {
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-family: 'Manrope Variable', system-ui, -apple-system, sans-serif;
   background-color: #06050A;
   color: #F8F9FA;
   overscroll-behavior-y: none;
@@ -255,9 +255,6 @@ body::before {
 
 /* Extra small devices (320px - 374px) */
 @media (max-width: 374px) {
-  html {
-    font-size: 13px;
-  }
   button {
     min-height: 40px;
     min-width: 40px;
@@ -266,9 +263,6 @@ body::before {
 
 /* Small devices (375px - 639px) */
 @media (min-width: 375px) and (max-width: 639px) {
-  html {
-    font-size: 14px;
-  }
   button {
     min-height: 44px;
     min-width: 44px;
@@ -277,19 +271,9 @@ body::before {
 
 /* Medium devices (640px - 1023px) */
 @media (min-width: 640px) and (max-width: 1023px) {
-  html {
-    font-size: 15px;
-  }
   button {
     min-height: 48px;
     min-width: 48px;
-  }
-}
-
-/* Large devices (1024px - 1535px) */
-@media (min-width: 1024px) and (max-width: 1535px) {
-  html {
-    font-size: 16px;
   }
 }
 

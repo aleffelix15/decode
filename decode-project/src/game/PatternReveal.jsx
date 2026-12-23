@@ -47,10 +47,10 @@ export function PatternReveal({ label, onDone }) {
     >
       {phase < 3 && <div className="scanner-line" />}
       <p
-        className={`text-[10px] sm:text-[11px] font-bold tracking-widest mb-1 ${
+        className={`text-xs font-bold tracking-widest mb-1 ${
           phase === 1 || phase === 2 ? "scanner-glitch" : ""
         }`}
-        style={{ color: C.lilac }}
+        style={{ color: C.lilacBright }}
       >
         {labels[phase]}
       </p>

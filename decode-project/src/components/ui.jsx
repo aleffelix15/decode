@@ -43,17 +43,18 @@ export function GlitchTitle({ children, size = "text-[2rem] xs:text-4xl sm:text-
     >
       <span aria-hidden="true">{display}</span>
       <span className="decode-shimmer" aria-hidden="true" />
-      <span className="decode-cursor" aria-hidden="true" style={{ color: C.lilac }}>_</span>
+      <span className="decode-cursor" aria-hidden="true" style={{ color: C.lilacBright }}>_</span>
     </h1>
   );
 }
 
-export function PrimaryButton({ children, onClick, className = "", disabled }) {
+export function PrimaryButton({ children, onClick, className = "", disabled, ...rest }) {
   return (
     <button
+      {...rest}
       onClick={onClick}
       disabled={disabled}
-      className={`px-4 xs:px-5 sm:px-6 py-2 xs:py-2.5 sm:py-3 rounded-lg font-semibold text-xs xs:text-sm tracking-wide transition-all duration-150 hover:brightness-110 hover:-translate-y-px active:scale-[0.98] focus:outline-none focus-visible:ring-2 disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:brightness-100 whitespace-nowrap ${className}`}
+      className={`px-4 xs:px-5 sm:px-6 py-2 xs:py-2.5 sm:py-3 rounded-lg font-semibold text-sm tracking-wide transition-all duration-150 hover:brightness-110 hover:-translate-y-px active:scale-[0.98] focus:outline-none focus-visible:ring-2 disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:brightness-100 whitespace-nowrap ${className}`}
       style={{
         background: disabled ? C.lilacDim : `linear-gradient(135deg, ${C.lilac}, #7B2FBF)`,
         color: "#fff",
@@ -69,7 +70,7 @@ export function GhostButton({ children, onClick, className = "" }) {
   return (
     <button
       onClick={onClick}
-      className={`px-4 xs:px-5 sm:px-6 py-2 xs:py-2.5 sm:py-3 rounded-lg font-semibold text-xs xs:text-sm tracking-wide border transition-all duration-150 hover:-translate-y-px active:scale-[0.98] focus:outline-none focus-visible:ring-2 whitespace-nowrap ${className}`}
+      className={`px-4 xs:px-5 sm:px-6 py-2 xs:py-2.5 sm:py-3 rounded-lg font-semibold text-sm tracking-wide border transition-all duration-150 hover:-translate-y-px active:scale-[0.98] focus:outline-none focus-visible:ring-2 whitespace-nowrap ${className}`}
       style={{ borderColor: C.line, color: C.text, background: "transparent" }}
     >
       {children}
@@ -77,9 +78,9 @@ export function GhostButton({ children, onClick, className = "" }) {
   );
 }
 
-export function Panel({ children, className = "", style = {} }) {
+export function Panel({ children, className = "", style = {}, ...rest }) {
   return (
-    <div className={`rounded-2xl border ${className}`} style={{ background: C.panel, borderColor: C.line, ...style }}>
+    <div {...rest} className={`rounded-2xl border ${className}`} style={{ background: C.panel, borderColor: C.line, ...style }}>
       {children}
     </div>
   );
@@ -116,15 +117,15 @@ export function ScreenHeader({ title, subtitle, onBack, right }) {
             <ChevronLeft size={16} className="xs:w-[18px] xs:h-[18px] sm:w-5 sm:h-5" aria-hidden="true" />
           </button>
         )}
-        <h2 className="text-sm xs:text-base sm:text-base md:text-lg font-bold tracking-wide truncate" style={{ color: C.text }}>{title}</h2>
+        {title && <h1 className="text-base md:text-lg font-bold tracking-wide truncate" style={{ color: C.text }}>{title}</h1>}
       </div>
-      {right && <div className="shrink-0 hidden sm:block text-xs xs:text-sm">{right}</div>}
+      {right && <div className="shrink-0 hidden sm:block text-sm">{right}</div>}
     </div>
   );
 }
 
 export function ChapterSubtitle({ children }) {
-  return <p className="text-xs xs:text-sm mb-3 xs:mb-4 sm:mb-5" style={{ color: C.sub }}>{children}</p>;
+  return <p className="text-sm mb-3 xs:mb-4 sm:mb-5" style={{ color: C.sub }}>{children}</p>;
 }
 
 export function ModuleTile({ icon: Icon, title, desc, onClick }) {
@@ -135,11 +136,11 @@ export function ModuleTile({ icon: Icon, title, desc, onClick }) {
       style={{ background: C.panel2, borderColor: C.line }}
     >
       <div className="p-1.5 xs:p-2 rounded-lg shrink-0" style={{ background: rgba(C.lilac, 0.15) }}>
-        <Icon size={16} className="xs:w-4 xs:h-4 sm:w-5 sm:h-5" style={{ color: C.lilac }} aria-hidden="true" />
+        <Icon size={16} className="xs:w-4 xs:h-4 sm:w-5 sm:h-5" style={{ color: C.lilacBright }} aria-hidden="true" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-xs xs:text-sm sm:text-sm truncate" style={{ color: C.text }}>{title}</p>
-        <p className="text-[11px] xs:text-xs leading-tight" style={{ color: C.sub }}>{desc}</p>
+        <p className="font-bold text-sm truncate" style={{ color: C.text }}>{title}</p>
+        <p className="text-sm leading-snug" style={{ color: C.sub }}>{desc}</p>
       </div>
       <ChevronRight size={14} className="ml-1 xs:ml-2 shrink-0 sm:ml-3 xs:w-4 xs:h-4 sm:w-4 sm:h-4" style={{ color: C.sub }} aria-hidden="true" />
     </button>

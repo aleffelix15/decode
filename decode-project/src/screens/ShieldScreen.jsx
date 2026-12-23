@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Phone, AlertTriangle, Shield, Share2, Check } from "lucide-react";
+import { Shield, Share2, Check } from "lucide-react";
 import { C } from "../theme";
 import { ScreenHeader, Panel, PrimaryButton } from "../components/ui";
 import { ProgressRing } from "../components/ProgressRing";
+import { HelpChannels } from "../components/HelpChannels";
 
 export function ShieldScreen({ storySofia, storyMarcos, unlockedInsights, onBack }) {
   const [copied, setCopied] = useState(false);
@@ -47,7 +48,7 @@ export function ShieldScreen({ storySofia, storyMarcos, unlockedInsights, onBack
             label={`${totalChapters} de 10 capítulos jogados`}
             sub={`${insightsCount} de 11 insights desbloqueados`}
           />
-          <p className="text-xs font-bold mt-3" style={{ color: C.lilac }}>
+          <p className="text-xs font-bold mt-3" style={{ color: C.lilacBright }}>
             NÍVEL {tier} — {tier === 0 ? "INICIANTE" : tier === 1 ? "APRENDIZ" : tier === 2 ? "GUARDIÃ(O)" : "DECODED"}
           </p>
           {tier === 3 && (
@@ -58,12 +59,11 @@ export function ShieldScreen({ storySofia, storyMarcos, unlockedInsights, onBack
         </Panel>
 
         <Panel className="p-4 sm:p-5 md:p-6">
-          <p className="font-bold text-sm mb-3" style={{ color: C.text }}>Rede de Proteção</p>
-          <div className="flex flex-col gap-3">
-            <ChannelRow icon={Phone} color={C.lilac} title="Ligue 180" sub="Central de Atendimento à Mulher (ligação gratuita e confidencial)" />
-            <ChannelRow icon={AlertTriangle} color={C.red} title="Ligue 190" sub="Emergência policial imediata" />
-            <ChannelRow icon={Shield} color={C.lilac} title="DEAM" sub="Delegacia Especializada de Atendimento à Mulher" />
-            <ChannelRow icon={Shield} color={C.amber} title="Lei 14.132/2021" sub="Stalking e perseguição são crimes. Guarde provas e mensagens." />
+          <h2 className="font-bold text-base mb-3" style={{ color: C.text }}>Rede de Proteção</h2>
+          <HelpChannels />
+          <div className="flex flex-col gap-3 mt-4">
+            <ChannelRow icon={Shield} color={C.lilacBright} title="Delegacia da Mulher (DEAM)" sub="Registra a ocorrência e encaminha o pedido de medida protetiva. Sem DEAM por perto, qualquer delegacia atende." />
+            <ChannelRow icon={Shield} color={C.amber} title="Lei 14.132/2021" sub="Perseguição é crime. Guarde mensagens, prints e datas." />
           </div>
           <PrimaryButton
             onClick={handleShare}
@@ -85,7 +85,7 @@ function ChannelRow({ icon: Icon, color, title, sub }) {
       <Icon size={16} style={{ color, marginTop: 2 }} className="shrink-0" aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold" style={{ color: C.text }}>{title}</p>
-        <p className="text-[11px] leading-snug" style={{ color: C.sub }}>{sub}</p>
+        <p className="text-sm leading-snug" style={{ color: C.sub }}>{sub}</p>
       </div>
     </div>
   );
