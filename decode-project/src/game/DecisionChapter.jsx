@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, CircleAlert, CircleMinus, XCircle } from "lucide-react";
 import { C, rgba } from "../theme";
 import { ScreenHeader, ChapterSubtitle, ProgressBar, Panel, PrimaryButton } from "../components/ui";
@@ -21,6 +21,14 @@ export function DecisionChapter({ chapter, onDone, onExit, name, initial }) {
   const [checked, setChecked] = useState({});
   const [confirmed, setConfirmed] = useState(false);
   const { checklist } = chapter;
+  const whyTitle = useRef(null);
+
+  /* O botão de confirmar fica no fim da lista: leva a leitura de volta ao começo. */
+  useEffect(() => {
+    if (!confirmed) return;
+    whyTitle.current.focus({ preventScroll: true });
+    whyTitle.current.scrollIntoView?.({ block: "start" });
+  }, [confirmed]);
 
   const finish = () => {
     const marked = checklist.filter((_, i) => checked[i]);
@@ -58,7 +66,7 @@ export function DecisionChapter({ chapter, onDone, onExit, name, initial }) {
         )}
         {confirmed && (
           <Panel className="p-4 w-full max-w-xl">
-            <p className="font-bold text-sm mb-3 leading-snug" style={{ color: C.text }} role="status">Por que cada atitude ajuda ou atrapalha</p>
+            <h2 ref={whyTitle} tabIndex={-1} className="font-bold text-base mb-3 leading-snug scroll-mt-20 focus:outline-none" style={{ color: C.text }}>Por que cada atitude ajuda ou atrapalha</h2>
             <ul className="flex flex-col gap-2 mb-4">
               {checklist.map((item, i) => {
                 const f = feedbackFor(item.good, !!checked[i]);

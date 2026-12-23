@@ -42,6 +42,7 @@ it.each(CASOS)("caso $nome, jogado com as melhores escolhas", async ({ entrada, 
   for (const boa of boas) await user.click(await screen.findByRole("checkbox", { name: boa }));
   await user.click(botao(/confirmar decisão/i));
   expect(screen.getAllByText("Boa escolha")).toHaveLength(boas.length);
+  expect(document.activeElement.textContent, "a leitura começa no título das explicações").toMatch(/^por que cada atitude/i);
   await user.click(botao(/ver resultado/i));
 
   expect(textoDaTela()).toMatch(/final secreto/i);

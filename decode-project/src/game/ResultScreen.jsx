@@ -24,8 +24,10 @@ export function ResultScreen({ detected, onModule, onDashboard, concepts = REPOR
             return (
               <div key={c.id} className="flex items-center gap-2 text-sm break-words" style={{ color: on ? C.text : C.sub }}>
                 {on ? <CheckCircle2 size={16} style={{ color: C.green }} className="shrink-0" aria-hidden="true" /> : <span className="w-4 h-4 shrink-0" />}
-                <span className="flex-1 min-w-0">{c.label}</span>
-                {!on && <span className="hidden sm:inline text-xs ml-auto shrink-0" style={{ color: C.sub }}>você pode aprender mais sobre isso</span>}
+                <span className="flex-1 min-w-0">
+                  {c.label}
+                  {!on && <span className="block text-xs">você pode aprender mais sobre isso</span>}
+                </span>
               </div>
             );
           })}
