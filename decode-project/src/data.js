@@ -478,28 +478,28 @@ export const DATA_LAB = [
     kind: "kpi",
     value: "1.571",
     label: "mulheres vítimas de feminicídio em 2025, 4% a mais que em 2024",
-    src: `${ANUARIO}, p. 15`,
+    src: `${ANUARIO}, p.\u00a016`,
   },
   {
     id: "where",
     kind: "kpi",
     value: "62,5%",
     label: "dos feminicídios de 2025 aconteceram na casa da vítima ou do autor",
-    src: `${ANUARIO}, p. 168`,
+    src: `${ANUARIO}, p.\u00a0168`,
   },
   {
     id: "tentativas",
     kind: "kpi",
     value: "4.189",
     label: "tentativas de feminicídio registradas em 2025, 5,9% a mais que em 2024",
-    src: `${ANUARIO}, p. 15`,
+    src: `${ANUARIO}, p.\u00a016`,
   },
   {
     id: "descumprimento",
     kind: "kpi",
     value: "132.025",
     label: "descumprimentos de medida protetiva registrados em 2025, 16,7% a mais que em 2024",
-    src: `${ANUARIO}, p. 15`,
+    src: `${ANUARIO}, p.\u00a016`,
   },
   {
     id: "fem-series",
@@ -509,7 +509,7 @@ export const DATA_LAB = [
     unit: "vítimas",
     points: [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
     values: [929, 1075, 1229, 1330, 1354, 1347, 1455, 1475, 1504, 1571],
-    src: `${ANUARIO}, gráfico 35, p. 159`,
+    src: `${ANUARIO}, gráfico 35, p.\u00a0159`,
   },
   {
     id: "compare",
@@ -523,7 +523,7 @@ export const DATA_LAB = [
       { label: "Outro conhecido", value: 5.3 },
       { label: "Desconhecido", value: 2.8 },
     ],
-    src: `${ANUARIO}, gráfico 39, p. 167`,
+    src: `${ANUARIO}, gráfico 39, p.\u00a0167`,
   },
 ];
 

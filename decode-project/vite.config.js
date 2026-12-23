@@ -6,6 +6,8 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
+    // A CSP só aceita arquivos do próprio site: nada de fonte embutida em data:.
+    assetsInlineLimit: 0,
   },
   test: {
     environment: "jsdom",

@@ -139,7 +139,7 @@ export function ModuleTile({ icon: Icon, title, desc, onClick }) {
         <Icon size={16} className="xs:w-4 xs:h-4 sm:w-5 sm:h-5" style={{ color: C.lilacBright }} aria-hidden="true" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="font-bold text-sm truncate" style={{ color: C.text }}>{title}</p>
+        <p className="font-bold text-sm break-words" style={{ color: C.text }}>{title}</p>
         <p className="text-sm leading-snug" style={{ color: C.sub }}>{desc}</p>
       </div>
       <ChevronRight size={14} className="ml-1 xs:ml-2 shrink-0 sm:ml-3 xs:w-4 xs:h-4 sm:w-4 sm:h-4" style={{ color: C.sub }} aria-hidden="true" />

@@ -19,17 +19,17 @@ O **DECODE** aborda este problema oferecendo um ambiente seguro e interativo ond
 ## Principais Funcionalidades
 
 ### 1. Simulação Narrativa e Estudos de Caso (`src/game/`)
-- **Histórias Interativas:** Simulação de diálogos e contextos reais (incluindo múltiplas perspectivas e capítulos progressivos) através de uma interface de mensagens (`ChatShell`, `NarrativeGame`, `ChoiceChapter`).
+- **Histórias Interativas:** Simulação de diálogos e contextos fictícios (incluindo múltiplas perspectivas e capítulos progressivos) através de uma interface de mensagens (`ChatShell`, `NarrativeGame`, `ChoiceChapter`).
 - **Detecção de Sinais de Alerta (*Red Flags*):** Ferramentas interativas (`RedFlagText`, `PatternScanner`, `PatternReveal`) que permitem analisar mensagens e revelar padrões ocultos de manipulação e abuso.
 - **Jogos de Linha do Tempo e Triagem:** Módulos práticos (`TimelineGame`, `TriagemGame`) para identificação da escalada de comportamentos abusivos ao longo do tempo e avaliação de situações de risco.
 
 ### 2. Laboratório de Dados e Conscientização (`src/screens/`)
-- **Dashboards e Estatísticas:** Painéis informativos (`DataDashboardScreen`, `DataLabScreen`, `InsightsScreen`) com indicadores e conceitos fundamentais sobre o ciclo da violência baseados em dados oficiais.
+- **Dashboards e Estatísticas:** Painéis informativos (`DataLabScreen`, `InsightsScreen`) com indicadores do Anuário Brasileiro de Segurança Pública 2026, com a página de cada número, e conceitos sobre o ciclo da violência.
 - **Módulos de Proteção e Autodefesa Emocional/Digital:** Telas dedicadas a estratégias de proteção, limites e recuperação de informações (`ShieldScreen`, `FirewallScreen`, `RecoveredFilesScreen`, `HiddenFilesScreen`, `AlgorithmScreen`).
-- **Central de Ajuda (`HelpScreen`):** Informações diretas sobre redes de apoio, orientação e canais de denúncia (Ligue 180, 190, DEAM).
+- **Central de Ajuda (`HelpScreen`, `HelpChannels`):** Ligue 180, WhatsApp do 180 e 190, também no fim de cada caso, e orientações de navegação segura.
 
 ### 3. Segurança e Privacidade da Usuária (`src/components/`)
-- **Saída Rápida de Emergência (`ExitOverlay`):** Mecanismo de segurança crítico que permite o encerramento instantâneo da aplicação via botão ou duplo toque na tecla `Escape`. Ao ser acionado, limpa imediatamente dados de sessão e histórico local (`localStorage` e `sessionStorage`) e substitui a navegação por um site neutro (`window.location.replace`).
+- **Saída Rápida (`QuickExit`, `quickExit.js`):** Botão presente em todas as telas, com um toque, ou `Escape` duas vezes. Substitui a página pelo Google (`window.location.replace`), então o botão voltar não retorna ao DECODE. O endereço continua no histórico do navegador, e a interface avisa isso.
 
 ---
 
@@ -59,16 +59,19 @@ decode/
         ├── App.jsx                    # Componente raiz, gestão de navegação e estado da sessão
         ├── index.css                  # Estilos globais e diretivas do Tailwind
         ├── theme.js                   # Constantes e tokens visuais de tema
+        ├── quickExit.js               # Ação da saída rápida
         ├── data.js                    # Base de dados estática (narrativas, casos, estatísticas)
         ├── hooks/
         │   └── useTypedMessages.js    # Hook customizado para simulação de digitação em diálogos
         ├── components/                # Componentes reutilizáveis de UI e layout
         │   ├── BackdropGradient.jsx   # Efeitos de fundo visual dinâmico
         │   ├── ConceptCard.jsx        # Cartões de exibição de conceitos educativos
-        │   ├── ExitOverlay.jsx        # Componente de saída rápida de emergência
+        │   ├── HelpChannels.jsx       # Ligue 180, WhatsApp do 180 e 190
         │   ├── Nav.jsx                # Barra e menu de navegação principal (Desktop e Mobile)
         │   ├── ParticleField.jsx      # Background interativo de partículas com acessibilidade
         │   ├── ProgressRing.jsx       # Indicador circular de progresso
+        │   ├── QuickExit.jsx          # Botão de saída rápida, em todas as telas
+        │   ├── charts.jsx             # Gráficos do DataLab (linha e barras)
         │   ├── SectionEyebrow.jsx     # Cabeçalho tipográfico de seções
         │   ├── StatTile.jsx           # Bloco de exibição de métricas e indicadores
         │   └── ui.jsx                 # Elementos base de interface compartilhados
@@ -76,10 +79,12 @@ decode/
         │   ├── ChatShell.jsx          # Interface de simulação de chat
         │   ├── ChoiceChapter.jsx      # Motor de capítulos baseados em escolhas
         │   ├── Chapter4.jsx           # Capítulo 4 da narrativa principal (Sofia)
-        │   ├── Chapter5.jsx           # Capítulo 5 da narrativa principal (Sofia)
+        │   ├── DecisionChapter.jsx    # Capítulo 5 dos dois casos, com o porquê de cada atitude
+        │   ├── ending.js              # Regras dos 9 finais
+        │   ├── shuffle.js             # Embaralhamento
+        │   ├── triagemDeck.js         # Sorteio dos relatos da triagem
         │   ├── MarcosStory.jsx        # Controlador do estudo de caso "Marcos"
         │   ├── MarcosChapter4.jsx     # Capítulo 4 do estudo de caso "Marcos"
-        │   ├── MarcosChapter5.jsx     # Capítulo 5 do estudo de caso "Marcos"
         │   ├── NarrativeGame.jsx      # Controlador principal da narrativa de Sofia
         │   ├── PatternReveal.jsx      # Tela de revelação de padrões identificados
         │   ├── PatternScanner.jsx     # Ferramenta de escaneamento de padrões em texto
@@ -96,7 +101,6 @@ decode/
             ├── LevelSelect.jsx        # Seletor alternativo de capítulos
             ├── TriagemScreen.jsx      # Tela do módulo de triagem rápida
             ├── TimelineScreen.jsx     # Tela do módulo de linha do tempo
-            ├── DataDashboardScreen.jsx# Painel simplificado de dados
             ├── DataLabScreen.jsx      # Laboratório interativo de dados e gráficos
             ├── InsightsScreen.jsx     # Síntese de aprendizados e padrões desbloqueados
             ├── AlgorithmScreen.jsx    # Análise de algoritmos e pontos de virada
@@ -105,13 +109,14 @@ decode/
             ├── HiddenFilesScreen.jsx  # Decodificação de frases do cotidiano
             ├── RecoveredFilesScreen.jsx # Análise de mensagens recuperadas
             └── HelpScreen.jsx         # Canais de emergência, apoio institucional e privacidade
+```
 
 ---
 
 ## Instalação e Execução Local
 
 ### Pré-requisitos
-- [Node.js](https://nodejs.org/) versão 18 ou superior.
+- [Node.js](https://nodejs.org/) versão 22.12 ou superior.
 - Gerenciador de pacotes `npm`.
 
 ### Passo a Passo
@@ -138,3 +143,9 @@ decode/
    ```bash
    npm run preview
    ```
+
+5. **Rodar os testes:**
+   ```bash
+   npm test
+   ```
+   Conferem os finais, a triagem, os dados e as leis, a saída rápida e os canais de ajuda.

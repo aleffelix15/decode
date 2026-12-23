@@ -21,7 +21,7 @@ function CaseCard({ tag, title, blurb, progress, done, onPlay, accent = C.lilacB
       />
       <div className="relative p-4 sm:p-5">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="text-xs font-bold tracking-widest truncate" style={{ color: C.sub }}>
+          <span className="text-xs font-bold tracking-widest" style={{ color: C.sub }}>
             {tag}
           </span>
           {done ? (

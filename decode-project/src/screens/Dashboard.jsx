@@ -13,7 +13,7 @@ export function StoryEntryCard({ tag, title, desc, story, onClick, accent = C.li
       <div className="absolute inset-0 pointer-events-none opacity-60" style={{ background: `radial-gradient(circle at 90% 0%, ${rgba(accent, 0.18)}, transparent 60%)` }} />
       <div className="relative">
         <div className="flex items-center justify-between mb-3 gap-2">
-          <span className="text-xs font-bold tracking-widest truncate" style={{ color: C.sub }}>{tag}</span>
+          <span className="text-xs font-bold tracking-widest" style={{ color: C.sub }}>{tag}</span>
           <MessageCircle size={16} style={{ color: accent }} className="shrink-0" aria-hidden="true" />
         </div>
         <p className="font-bold text-base leading-snug" style={{ color: C.text }}>{title}</p>
@@ -40,7 +40,7 @@ export function Dashboard({ storySofia, storyMarcos, unlockedInsights = new Set(
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6 sm:mb-8">
         <Panel className="p-4 flex items-center gap-4">
-          <ProgressRing value={totalChapters} max={10} size={64} stroke={6} label={`${totalChapters} de 10 capítulos jogados`} />
+          <ProgressRing value={totalChapters} max={10} size={64} stroke={6} />
           <div>
             <p className="text-xs font-bold tracking-widest mb-1" style={{ color: C.sub }}>PROGRESSO</p>
             <p className="font-bold" style={{ color: C.text }}>{totalChapters}/10 capítulos</p>

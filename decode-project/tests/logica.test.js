@@ -94,8 +94,12 @@ describe("dados e leis", () => {
     expect(porId.compare.data.reduce((s, d) => s + d.value, 0)).toBeCloseTo(100, 1);
   });
 
-  it("todo número tem fonte com página", () => {
-    for (const d of dados.DATA_LAB) expect(d.src, d.id).toMatch(/Anuário Brasileiro de Segurança Pública 2026.*p\. \d+/);
+  it("todo número cita o Anuário 2026 e a página onde está", () => {
+    const paginas = { vitimas: 16, where: 168, tentativas: 16, descumprimento: 16, "fem-series": 159, compare: 167 };
+    for (const d of dados.DATA_LAB) {
+      expect(d.src, d.id).toMatch(/Anuário Brasileiro de Segurança Pública 2026/);
+      expect(d.src.match(/p\.\s(\d+)$/)?.[1], d.id).toBe(String(paginas[d.id]));
+    }
   });
 
   it("não chama de crime federal nem usa a Lei 14.132 para falar de provas", () => {
