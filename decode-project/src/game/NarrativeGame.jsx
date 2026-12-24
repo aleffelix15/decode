@@ -8,12 +8,12 @@ import { CHAPTERS, CHAPTER5 } from "../data";
 
 /* Orchestrates chapters 1–5 + the final result screen, keyed off the
    numeric/"intro"/"result" storyStage owned by the top-level App. */
-export function NarrativeGame({ stage, detected, onChapterDone, onExit, onModule, metrics }) {
+export function NarrativeGame({ stage, detected, onChapterDone, onExit, onModule, onReplay, metrics }) {
   if (stage === "intro") {
     return <StoryIntro onStart={() => onChapterDone("start")} onExit={onExit} />;
   }
   if (stage === "result") {
-    return <ResultScreen detected={detected} metrics={metrics} onModule={onModule} onDashboard={onExit} />;
+    return <ResultScreen detected={detected} metrics={metrics} onModule={onModule} onDashboard={onExit} onReplay={onReplay} />;
   }
 
   let chapterBody = null;

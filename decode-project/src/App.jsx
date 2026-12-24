@@ -110,6 +110,12 @@ export default function App() {
     setStage(finished ? "result" : chapter === 0 ? "intro" : chapter);
   };
 
+  /* Recomeça o caso ativo. Os insights já descobertos continuam. */
+  const replayCase = () => {
+    setCases((prev) => ({ ...prev, [activeCase]: newCase() }));
+    setStage("intro");
+  };
+
   const handleChapterDone = (payload, impact) => {
     if (stage === "intro") {
       setStage(0);
@@ -219,6 +225,7 @@ export default function App() {
           onChapterDone={handleChapterDone}
           onExit={onExit}
           onModule={onModule}
+          onReplay={replayCase}
         />
       );
     }

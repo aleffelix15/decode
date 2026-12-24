@@ -5,7 +5,7 @@ import { HelpChannels } from "../components/HelpChannels";
 import { REPORT_CONCEPTS } from "../data";
 import { determineEnding } from "./ending";
 
-export function ResultScreen({ detected, onModule, onDashboard, concepts = REPORT_CONCEPTS, title = "# SEU DECODE", metrics }) {
+export function ResultScreen({ detected, onModule, onDashboard, onReplay, concepts = REPORT_CONCEPTS, title = "# SEU DECODE", metrics }) {
   const isB = concepts !== REPORT_CONCEPTS;
   const ending = determineEnding(metrics);
   const color = C[ending.color];
@@ -79,6 +79,7 @@ export function ResultScreen({ detected, onModule, onDashboard, concepts = REPOR
         <ModuleTile icon={BarChart3} title="DataLab" desc="Os dados por trás do problema" onClick={() => onModule("datalab")} />
       </div>
       <div className="flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-3 animate-fade-in" style={{ animationDelay: "800ms", animationFillMode: "both" }}>
+        <GhostButton onClick={onReplay}>JOGAR DE NOVO</GhostButton>
         <GhostButton onClick={onDashboard}>VOLTAR AO SISTEMA</GhostButton>
         <PrimaryButton onClick={() => onModule("shield")}>VER ESCUDO</PrimaryButton>
       </div>

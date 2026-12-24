@@ -50,4 +50,13 @@ it.each(CASOS)("caso $nome, jogado com as melhores escolhas", async ({ entrada, 
 
   await user.click(botao(/voltar ao sistema/i));
   expect(textoDaTela()).toContain("5/11 insights");
+
+  // Jogar de novo: o caso volta à abertura, sem apagar os insights já descobertos.
+  await user.click(botao(entrada));
+  await user.click(botao(/jogar de novo/i));
+  await user.click(botao(/começar história/i));
+  expect(textoDaTela()).toContain("Capítulo 1/5");
+  await user.click(botao(/voltar para a tela anterior/i));
+  expect(textoDaTela()).toContain("0/10 capítulos");
+  expect(textoDaTela()).toContain("5/11 insights");
 }, 15000);

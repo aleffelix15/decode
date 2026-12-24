@@ -7,7 +7,7 @@ import { PatternScanner } from "./PatternScanner";
 import { CHAPTERS_B, REPORT_CONCEPTS_B } from "../data";
 
 /* Caso Marcos: mesmas etapas do caso Sofia (NarrativeGame), com o próprio conteúdo. */
-export function MarcosStory({ stage, detected, onChapterDone, onExit, onModule, metrics }) {
+export function MarcosStory({ stage, detected, onChapterDone, onExit, onModule, onReplay, metrics }) {
   if (stage === "intro") return <StoryIntro label="MARCOS" onStart={() => onChapterDone("start")} onExit={onExit} />;
   if (stage === "result") {
     return (
@@ -16,6 +16,7 @@ export function MarcosStory({ stage, detected, onChapterDone, onExit, onModule, 
         metrics={metrics}
         onModule={onModule}
         onDashboard={onExit}
+        onReplay={onReplay}
         concepts={REPORT_CONCEPTS_B}
         title="MARCOS // DECODE"
       />

@@ -127,8 +127,15 @@ describe("código e hospedagem", () => {
   it("nada é buscado em outros sites ao abrir a página", () => {
     const csp = JSON.parse(readFileSync("../vercel.json", "utf8"))
       .headers[0].headers.find((h) => h.key === "Content-Security-Policy").value;
-    expect(readFileSync("index.html", "utf8")).not.toMatch(/https?:\/\//);
+    // As etiquetas og: só são lidas por quem mostra a prévia do link; a página não busca nada nelas.
+    const html = readFileSync("index.html", "utf8").replace(/<meta property="og:[^>]*>/g, "");
+    expect(html).not.toMatch(/https?:\/\//);
     expect(csp).not.toMatch(/https?:/);
     expect(csp).toMatch(/script-src 'self';/);
+  });
+
+  it("a prévia do link aponta para uma imagem publicada com o site", () => {
+    const imagem = readFileSync("index.html", "utf8").match(/og:image" content="https:\/\/decode-ochre\.vercel\.app\/([^"]+)"/)[1];
+    expect(readFileSync(`public/${imagem}`).length).toBeGreaterThan(10_000);
   });
 });
